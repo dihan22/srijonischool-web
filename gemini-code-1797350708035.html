@@ -59,7 +59,7 @@
     <!-- Top Navigation -->
     <header class="sticky top-0 z-30 bg-white/95 dark:bg-[#0b1510]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-emerald-900/40 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
-            <a href="https://sites.google.com/view/srijonischoolbookhouseofficial" target="_top" class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 shrink-0">
                 <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-brandGreen text-white flex items-center justify-center text-base sm:text-lg shadow-sm">
                     <i class="fa-solid fa-chalkboard-user"></i>
                 </div>
@@ -72,9 +72,9 @@
             </a>
 
             <nav class="hidden md:flex items-center gap-6 text-[15px] font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap">
-                <a href="https://sites.google.com/view/srijonischoolbookhouseofficial" target="_top" class="hover:text-brandGreen transition-colors">হোম</a>
-                <a href="https://sites.google.com/view/srijonischoolbookhouseofficial/classes" target="_top" class="text-brandGreen font-bold">ক্লাস</a>
-                <a href="https://sites.google.com/view/srijonischoolbookhouseofficial/%E0%A6%AC%E0%A6%87%E0%A6%98%E0%A6%B0" target="_top" class="hover:text-brandGreen transition-colors">বুকহাউস</a>
+                <a href="index.html" class="hover:text-brandGreen transition-colors">হোম</a>
+                <a href="classes.html" class="text-brandGreen font-bold">ক্লাস</a>
+                <a href="bookhouse.html" class="hover:text-brandGreen transition-colors">বুকহাউস</a>
             </nav>
 
             <div class="flex items-center gap-2 shrink-0">
@@ -82,7 +82,7 @@
                         class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-amber-500 dark:text-amber-300 flex items-center justify-center">
                     <i id="theme-icon" class="fa-solid fa-sun text-sm sm:text-base"></i>
                 </button>
-                <a href="https://sites.google.com/view/srijonischoolbookhouseofficial/%E0%A6%AC%E0%A6%87%E0%A6%98%E0%A6%B0" target="_top"
+                <a href="bookhouse.html"
                    class="inline-flex items-center gap-1.5 sm:gap-2 bg-brandRed hover:bg-brandRedDark text-white font-semibold text-xs sm:text-sm px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl transition-all whitespace-nowrap">
                     <i class="fa-solid fa-book-open"></i>
                     <span>বুকহাউস</span>
@@ -139,7 +139,7 @@
                 subject: "Electrical & Electronics",
                 category: "engineering",
                 level: "Undergraduate",
-                summary: "নোডাল, মেশ অ্যানালাইসিস ও সার্কিট সলভিংয়ের ধাপে ধাপে গাইডলাইন।",
+                summary: "নোডাল, মেশ অ্যানালাইসিস ও সার্কিট সলভিংয়ের ধাপে ধাপে গাইডলাইন।",
                 link: "https://www.facebook.com/srijonischool"
             },
             {
@@ -166,7 +166,7 @@
                 subject: "Study & Career Guidance",
                 category: "academic",
                 level: "All Students",
-                summary: "কম সময়ে সিলেবাস গোছানো এবং সঠিক রেফারেন্স বই থেকে পড়ার কার্যকর পদ্ধতি।",
+                summary: "কম সময়ে সিলেবাস গোছানো এবং সঠিক রেফারেন্স বই থেকে পড়ার কার্যকর পদ্ধতি।",
                 link: "https://www.facebook.com/srijonischool"
             }
         ];
@@ -196,7 +196,7 @@
             });
 
             if (!filtered.length) {
-                grid.innerHTML = '<div class="col-span-full p-8 text-center rounded-2xl bg-slate-50 dark:bg-[#0d1912] text-slate-500">কোনো ক্লাস পাওয়া যায়নি।</div>';
+                grid.innerHTML = '<div class="col-span-full p-8 text-center rounded-2xl bg-slate-50 dark:bg-[#0d1912] text-slate-500">কোনো ক্লাস পাওয়া যায়নি।</div>';
                 return;
             }
 
