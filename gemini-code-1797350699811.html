@@ -59,7 +59,7 @@
     <!-- Top Navigation -->
     <header class="sticky top-0 z-30 bg-white/95 dark:bg-[#0b1510]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-emerald-900/40 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
-            <a href="https://sites.google.com/view/srijonischoolbookhouseofficial" target="_top" class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 shrink-0">
                 <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-brandRed text-white flex items-center justify-center text-base sm:text-lg shadow-sm">
                     <i class="fa-solid fa-book-open"></i>
                 </div>
@@ -72,9 +72,9 @@
             </a>
 
             <nav class="hidden md:flex items-center gap-6 text-[15px] font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap">
-                <a href="https://sites.google.com/view/srijonischoolbookhouseofficial" target="_top" class="hover:text-brandGreen transition-colors">হোম</a>
-                <a href="https://sites.google.com/view/srijonischoolbookhouseofficial/classes" target="_top" class="hover:text-brandGreen transition-colors">ক্লাস</a>
-                <a href="https://sites.google.com/view/srijonischoolbookhouseofficial/%E0%A6%AC%E0%A6%87%E0%A6%98%E0%A6%B0" target="_top" class="text-brandRed font-bold">বুকহাউস</a>
+                <a href="index.html" class="hover:text-brandGreen transition-colors">হোম</a>
+                <a href="classes.html" class="hover:text-brandGreen transition-colors">ক্লাস</a>
+                <a href="bookhouse.html" class="text-brandRed font-bold">বুকহাউস</a>
             </nav>
 
             <div class="flex items-center gap-2 shrink-0">
@@ -101,7 +101,7 @@
                     <span>Srijonischool Bookhouse</span>
                 </span>
                 <h1 class="text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-2">
-                    বুকহাউস বইয়ের তালিকা
+                    বুকহাউস বইয়ের তালিকা
                 </h1>
                 <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base max-w-2xl">
                     পছন্দের বই কার্টে যোগ করে সহজেই অর্ডার কনফার্ম করুন।
@@ -157,7 +157,7 @@
                 </div>
 
                 <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#122219] space-y-1.5 text-sm">
-                    <div class="flex justify-between"><span>বইয়ের মূল্য:</span><strong id="c-sub" class="font-en">৳0</strong></div>
+                    <div class="flex justify-between"><span>বইয়ের মূল্য:</span><strong id="c-sub" class="font-en">৳0</strong></div>
                     <div class="flex justify-between"><span>ডেলিভারি:</span><strong id="c-del" class="font-en">৳0</strong></div>
                     <div class="flex justify-between pt-2 border-t border-slate-200 dark:border-emerald-800/40 text-base">
                         <span>সর্বমোট বিল:</span><strong id="c-tot" class="text-brandGreen font-en">৳0</strong>
@@ -210,7 +210,7 @@
                 badge: "Mathematics",
                 price: 390,
                 stock: "In Stock",
-                description: "বিশ্ববিদ্যালয় পর্যায়ের গণিত ও ইঞ্জিনিয়ারিং ক্যালকুলাস কোর্সের বিশ্বখ্যাত পাঠ্যবই।"
+                description: "বিশ্ববিদ্যালয় পর্যায়ের গণিত ও ইঞ্জিনিয়ারিং ক্যালকুলাস কোর্সের বিশ্বখ্যাত পাঠ্যবই।"
             },
             {
                 id: "physics-hr",
@@ -230,7 +230,7 @@
                 badge: "Higher Mathematics",
                 price: 360,
                 stock: "In Stock",
-                description: "উচ্চতর গণিত ও স্নাতক পর্যায়ের শিক্ষার্থীদের জন্য রিয়েল ও কমপ্লেক্স অ্যানালাইসিসের বই।"
+                description: "উচ্চতর গণিত ও স্নাতক পর্যায়ের শিক্ষার্থীদের জন্য রিয়েল ও কমপ্লেক্স অ্যানালাইসিসের বই।"
             },
             {
                 id: "teach-yourself",
@@ -271,7 +271,7 @@
             });
 
             if (!filtered.length) {
-                grid.innerHTML = '<div class="col-span-full p-8 text-center rounded-2xl bg-slate-50 dark:bg-[#0d1912] text-slate-500">কোনো বই পাওয়া যায়নি।</div>';
+                grid.innerHTML = '<div class="col-span-full p-8 text-center rounded-2xl bg-slate-50 dark:bg-[#0d1912] text-slate-500">কোনো বই পাওয়া যায়নি।</div>';
                 return;
             }
 
@@ -401,7 +401,7 @@
                 `\nডেলিভারি: ৳${del}\nসর্বমোট: ৳${tot}`;
 
             document.getElementById('order-summary').innerHTML =
-                `<p class="font-bold text-brandGreen dark:text-emerald-300">অর্ডার কনফার্ম হয়েছে!</p>` +
+                `<p class="font-bold text-brandGreen dark:text-emerald-300">অর্ডার কনফার্ম হয়েছে!</p>` +
                 `<p><strong>গ্রাহক:</strong> ${name} (${phone})</p>` +
                 `<p><strong>সর্বমোট বিল:</strong> <span class="font-en font-bold">৳${tot}</span></p>`;
 
