@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সৃজনীস্কুল (Srijonischool) — শিক্ষা নিয়ে সবকিছুই আছে এখানে</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brandGreen: '#109e47',
+                        brandGreenDark: '#0b7a36',
+                        brandRed: '#e11d24',
+                        brandRedDark: '#be1219',
+                        mintSoft: '#f0fdf4',
+                    },
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', '"Inter"', 'sans-serif'],
+                        en: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            font-family: 'Hind Siliguri', 'Inter', sans-serif;
+        }
+        .hero-pattern {
+            background-color: #f8fafc;
+            background-image: radial-gradient(#109e4718 1.5px, transparent 1.5px), radial-gradient(#e11d2412 1.5px, #f8fafc 1.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+        .dark .hero-pattern {
+            background-color: #07110c;
+            background-image: radial-gradient(#109e4726 1.5px, transparent 1.5px), radial-gradient(#e11d241c 1.5px, #07110c 1.5px);
+        }
+    </style>
+
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem('ss_theme');
+            if (savedTheme === 'light') {
+                document.documentElement.classList.remove('dark');
+            } else {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
+</head>
+<body class="antialiased bg-white text-slate-800 dark:bg-[#060c09] dark:text-slate-100 selection:bg-brandGreen selection:text-white transition-colors duration-200">
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 dark:bg-[#0b1510]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-emerald-900/40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <a href="#home" class="flex items-center gap-3 shrink-0 group focus:outline-none">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white border-2 border-slate-100 dark:border-emerald-800/60 shadow-sm flex items-center justify-center p-1 group-hover:scale-105 transition-transform">
+                    <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Srijonischool Logo">
+                        <g transform="translate(14, 10)">
+                            <path d="M12 7 C7.5 7 5 10.5 5 14.5 C5 17.5 7 19.5 8.5 21.5 L15.5 21.5 C17 19.5 19 17.5 19 14.5 C19 10.5 16.5 7 12 7 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1.2"/>
+                            <rect x="9" y="22" width="6" height="3" rx="1" fill="#64748b"/>
+                        </g>
+                        <text x="62" y="62" text-anchor="middle" fill="#109e47" font-family="'Hind Siliguri', sans-serif" font-weight="700" font-size="33" letter-spacing="-1">সৃজনী</text>
+                        <path d="M26 36 Q62 32 96 36" stroke="#109e47" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                        <text x="48" y="90" text-anchor="middle" fill="#e11d24" font-family="'Hind Siliguri', sans-serif" font-weight="700" font-size="25">স্কুল</text>
+                        <g transform="translate(68, 72)">
+                            <polygon points="16,2 32,9 16,16 0,9" fill="#1e293b"/>
+                            <path d="M6,12 L6,19 C6,22 26,22 26,19 L26,12" fill="#334155"/>
+                        </g>
+                    </svg>
+                </div>
+                <div>
+                    <span class="block text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white leading-none">
+                        Srijoni<span class="text-brandGreen">school</span>
+                    </span>
+                    <span class="block text-xs font-medium text-brandRed mt-0.5">সৃজনীস্কুল ও বুকহাউস</span>
+                </div>
+            </a>
+
+            <nav class="hidden lg:flex items-center space-x-6 text-[15px] font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap">
+                <a href="#home" class="hover:text-brandGreen transition-colors">হোম</a>
+                <a href="#about" class="hover:text-brandGreen transition-colors">আমাদের সম্পর্কে</a>
+                <a href="#education" class="hover:text-brandGreen transition-colors">কোর্স ও সেবা</a>
+                <a href="https://sites.google.com/view/srijonischoolbookhouseofficial/classes" target="_top" class="hover:text-brandGreen transition-colors">ক্লাস</a>
+                <a href="https://sites.google.com/view/srijonischoolbookhouseofficial/%E0%A6%AC%E0%A6%87%E0%A6%98%E0%A6%B0" target="_top" class="hover:text-brandGreen transition-colors">বুকহাউস</a>
+            </nav>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="theme-toggle-btn" type="button" aria-label="Toggle Dark/Light Mode"
+                        class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-amber-500 dark:text-amber-300 flex items-center justify-center transition-colors">
+                    <i id="theme-icon" class="fa-solid fa-sun text-base"></i>
+                </button>
+
+                <a href="https://www.facebook.com/srijonischool" target="_blank" rel="noopener noreferrer"
+                   class="hidden sm:inline-flex items-center gap-2 bg-[#1877F2] hover:bg-[#166fe5] text-white font-medium text-sm px-4 py-2.5 rounded-xl shadow-sm transition-all whitespace-nowrap">
+                    <i class="fa-brands fa-facebook text-base"></i>
+                    <span>ফেসবুক পেজ</span>
+                </a>
+
+                <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu"
+                        class="lg:hidden p-2.5 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white dark:bg-[#0b1510] border-t border-slate-100 dark:border-emerald-900/40 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+            <a href="#home" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium hover:text-brandGreen">হোম</a>
+            <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium hover:text-brandGreen">আমাদের সম্পর্কে</a>
+            <a href="#education" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium hover:text-brandGreen">কোর্স ও সেবা</a>
+            <a href="https://sites.google.com/view/srijonischoolbookhouseofficial/classes" target="_top" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium hover:text-brandGreen">ক্লাস</a>
+            <a href="https://sites.google.com/view/srijonischoolbookhouseofficial/%E0%A6%AC%E0%A6%87%E0%A6%98%E0%A6%B0" target="_top" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium hover:text-brandGreen">বুকহাউস</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="hero-pattern relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-24 border-b border-slate-200/70 dark:border-emerald-900/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto lg:mx-0 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-mintSoft dark:bg-emerald-950/80 border border-brandGreen/20 dark:border-emerald-700/40 text-brandGreen dark:text-emerald-400 font-semibold text-sm mb-6">
+                    <span class="w-2 h-2 rounded-full bg-brandGreen animate-pulse"></span>
+                    <span>শিক্ষা ও বইয়ের নির্ভরযোগ্য ঠিকানা</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-bold text-slate-900 dark:text-white leading-[1.2] mb-6">
+                    <span class="text-brandGreen">সৃজনীস্কুল</span> — একটি শিক্ষামূলক প্ল্যাটফর্ম
+                </h1>
+
+                <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed mb-8">
+                    <strong class="text-slate-800 dark:text-white font-semibold">শিক্ষা নিয়ে সবকিছুই আছে এখানে।</strong> একাডেমিক পড়াশোনা, অনলাইন ক্লাস এবং বিশ্ববিদ্যালয় ও প্রকৌশল বিদ্যার প্রয়োজনীয় বই ও দিকনির্দেশনা।
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                    <a href="https://sites.google.com/view/srijonischoolbookhouseofficial/classes" target="_top"
+                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-brandGreen hover:bg-brandGreenDark text-white font-semibold text-base px-7 py-4 rounded-2xl shadow-md shadow-brandGreen/20 transition-all hover:-translate-y-0.5">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                        <span>ক্লাসসমূহ দেখুন</span>
+                    </a>
+                    <a href="https://sites.google.com/view/srijonischoolbookhouseofficial/%E0%A6%AC%E0%A6%87%E0%A6%98%E0%A6%B0" target="_top"
+                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white dark:bg-[#0e1b14] hover:bg-red-50 dark:hover:bg-red-950/40 text-brandRed border-2 border-brandRed/80 font-semibold text-base px-7 py-3.5 rounded-2xl transition-all hover:-translate-y-0.5">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span>বুকহাউস ভিজিট করুন</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT & DUAL-WING OVERVIEW ==================== -->
+    <section id="about" class="py-16 sm:py-20 bg-white dark:bg-[#060c09]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-brandGreen font-bold text-sm uppercase tracking-wider">আমাদের পরিচিতি</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2 mb-3">আমাদের দুটি সমন্বিত উদ্যোগ</h2>
+                <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg">
+                    শিক্ষার্থীদের পড়াশোনার পূর্ণাঙ্গ সহায়তা নিশ্চিত করতে <strong>সৃজনীস্কুল</strong> এবং <strong>সৃজনীস্কুল বুকহাউস</strong> একসাথে কাজ করে যাচ্ছে।
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-mintSoft/50 dark:bg-[#0c1a13] border border-brandGreen/20 dark:border-emerald-800/50 rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-1">Srijonischool</h3>
+                        <p class="text-sm font-semibold text-brandGreen mb-4">মূল শিক্ষামূলক প্ল্যাটফর্ম ও ক্লাস</p>
+                        <p class="text-slate-700 dark:text-slate-300 leading-relaxed mb-6">
+                            একাডেমিক ও বিশ্ববিদ্যালয় পর্যায়ের শিক্ষার্থীদের জন্য সহজবোধ্য ক্লাস, সাজেশন ও দিকনির্দেশনা।
+                        </p>
+                    </div>
+                    <a href="https://sites.google.com/view/srijonischoolbookhouseofficial/classes" target="_top"
+                       class="inline-flex items-center gap-2 text-brandGreen hover:text-brandGreenDark font-bold text-sm">
+                        <span>ক্লাস পেজে যান</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <div class="bg-red-50/40 dark:bg-[#1a0d10] border border-brandRed/20 dark:border-red-900/50 rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-1">Srijonischool Bookhouse</h3>
+                        <p class="text-sm font-semibold text-brandRed mb-4">রেফারেন্স ও একাডেমিক বইয়ের সংগ্রহশালা</p>
+                        <p class="text-slate-700 dark:text-slate-300 leading-relaxed mb-6">
+                            ইঞ্জিনিয়ারিং, ফিজিক্স, ম্যাথমেটিক্স ও সেলফ-স্টাডির প্রয়োজনীয় বই ও সহজ অর্ডার সুবিধা।
+                        </p>
+                    </div>
+                    <a href="https://sites.google.com/view/srijonischoolbookhouseofficial/%E0%A6%AC%E0%A6%87%E0%A6%98%E0%A6%B0" target="_top"
+                       class="inline-flex items-center gap-2 text-brandRed hover:text-brandRedDark font-bold text-sm">
+                        <span>বুকহাউস পেজে যান</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== EDUCATION SECTION ==================== -->
+    <section id="education" class="py-16 bg-slate-50 dark:bg-[#09120d] border-t border-slate-200/70 dark:border-emerald-900/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white dark:bg-[#0e1b14] p-6 rounded-2xl border border-slate-200/80 dark:border-emerald-900/40">
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">একাডেমিক ও অনলাইন ক্লাস</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300">বিষয়ভিত্তিক লেকচার ও গোছানো ক্লাস প্লেলিস্ট।</p>
+            </div>
+            <div class="bg-white dark:bg-[#0e1b14] p-6 rounded-2xl border border-slate-200/80 dark:border-emerald-900/40">
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">ইঞ্জিনিয়ারিং ও সায়েন্স গাইডলাইন</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300">প্রয়োজনীয় টেক্সটবুক ও রেফারেন্স নির্বাচনের সহায়তা।</p>
+            </div>
+            <div class="bg-white dark:bg-[#0e1b14] p-6 rounded-2xl border border-slate-200/80 dark:border-emerald-900/40">
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">বুকহাউস বই ডেলিভারি</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300">কার্ট থেকে সহজেই অর্ডার কনফার্ম করার ব্যবস্থা।</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-slate-900 dark:bg-[#040806] text-slate-300 py-8 border-t border-slate-800 dark:border-emerald-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <p>&copy; <span id="current-year"></span> Srijonischool (সৃজনীস্কুল). সর্বস্বত্ব সংরক্ষিত।</p>
+            <div class="flex items-center gap-4">
+                <a href="https://sites.google.com/view/srijonischoolbookhouseofficial/classes" target="_top" class="hover:text-emerald-400">ক্লাস</a>
+                <a href="https://sites.google.com/view/srijonischoolbookhouseofficial/%E0%A6%AC%E0%A6%87%E0%A6%98%E0%A6%B0" target="_top" class="hover:text-emerald-400">বুকহাউস</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        const themeBtn = document.getElementById('theme-toggle-btn');
+        const themeIcon = document.getElementById('theme-icon');
+        function syncIcon() {
+            themeIcon.className = document.documentElement.classList.contains('dark') ? 'fa-solid fa-sun text-base' : 'fa-solid fa-moon text-base';
+        }
+        syncIcon();
+        themeBtn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('ss_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+            syncIcon();
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden', !isHidden);
+            menuIcon.className = isHidden ? 'fa-solid fa-xmark text-xl' : 'fa-solid fa-bars text-xl';
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.className = 'fa-solid fa-bars text-xl';
+            });
+        });
+    </script>
+</body>
+</html>

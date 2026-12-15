@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ক্লাসসমূহ (Classes) — সৃজনীস্কুল (Srijonischool)</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brandGreen: '#109e47',
+                        brandGreenDark: '#0b7a36',
+                        brandRed: '#e11d24',
+                        brandRedDark: '#be1219',
+                        mintSoft: '#f0fdf4',
+                    },
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', '"Inter"', 'sans-serif'],
+                        en: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            font-family: 'Hind Siliguri', 'Inter', sans-serif;
+        }
+    </style>
+
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem('ss_theme');
+            if (savedTheme === 'light') {
+                document.documentElement.classList.remove('dark');
+            } else {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
+</head>
+<body class="min-h-screen antialiased bg-white text-slate-800 dark:bg-[#060c09] dark:text-slate-100 selection:bg-brandGreen selection:text-white transition-colors duration-200 pb-16">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 bg-white/95 dark:bg-[#0b1510]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-emerald-900/40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+            <a href="https://sites.google.com/view/srijonischoolbookhouseofficial" target="_top" class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-brandGreen text-white flex items-center justify-center text-base sm:text-lg shadow-sm">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                </div>
+                <div>
+                    <span class="block text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-none">
+                        Srijoni<span class="text-brandGreen">Classes</span>
+                    </span>
+                    <span class="block text-[11px] sm:text-xs text-brandRed mt-0.5">সৃজনীস্কুল ক্লাস ও লেকচার</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6 text-[15px] font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap">
+                <a href="https://sites.google.com/view/srijonischoolbookhouseofficial" target="_top" class="hover:text-brandGreen transition-colors">হোম</a>
+                <a href="https://sites.google.com/view/srijonischoolbookhouseofficial/classes" target="_top" class="text-brandGreen font-bold">ক্লাস</a>
+                <a href="https://sites.google.com/view/srijonischoolbookhouseofficial/%E0%A6%AC%E0%A6%87%E0%A6%98%E0%A6%B0" target="_top" class="hover:text-brandGreen transition-colors">বুকহাউস</a>
+            </nav>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="theme-toggle-btn" type="button" aria-label="Toggle Dark/Light Mode"
+                        class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-amber-500 dark:text-amber-300 flex items-center justify-center">
+                    <i id="theme-icon" class="fa-solid fa-sun text-sm sm:text-base"></i>
+                </button>
+                <a href="https://sites.google.com/view/srijonischoolbookhouseofficial/%E0%A6%AC%E0%A6%87%E0%A6%98%E0%A6%B0" target="_top"
+                   class="inline-flex items-center gap-1.5 sm:gap-2 bg-brandRed hover:bg-brandRedDark text-white font-semibold text-xs sm:text-sm px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl transition-all whitespace-nowrap">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>বুকহাউস</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Classes Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10">
+            <div>
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-brandGreen text-xs font-bold mb-2.5">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>Srijonischool Classes</span>
+                </span>
+                <h1 class="text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-2">
+                    ক্লাস ও শিক্ষামূলক লেকচার
+                </h1>
+                <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base max-w-2xl">
+                    নতুন ক্লাস বা ভিডিও যুক্ত করতে নিচের <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-en">CLASSES_DATA</code> লিস্টটি আপডেট করুন।
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+                <input id="class-search" type="search" placeholder="টপিক বা কোর্স খুঁজুন..."
+                       class="w-full sm:w-64 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0d1912] text-sm outline-none focus:border-brandGreen">
+                <div class="flex flex-wrap gap-2" id="class-filters">
+                    <button data-cat="all" class="c-filter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brandGreen text-white">সব</button>
+                    <button data-cat="engineering" class="c-filter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Engineering</button>
+                    <button data-cat="science-math" class="c-filter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Science & Math</button>
+                    <button data-cat="academic" class="c-filter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Academic</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="classes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </main>
+
+    <script>
+        const CLASSES_DATA = [
+            {
+                id: "mech-thermo-1",
+                title: "Thermodynamics — মৌলিক ধারণা ও প্রথম সূত্র",
+                subject: "Mechanical Engineering",
+                category: "engineering",
+                level: "Undergraduate",
+                summary: "সিস্টেম, প্রপার্টি, স্টেট ও ক্লোজড সিস্টেমের এনার্জি ব্যালেন্সের সহজ আলোচনা।",
+                link: "https://www.facebook.com/srijonischool"
+            },
+            {
+                id: "eee-circuits-1",
+                title: "DC ও AC Circuit Analysis — বেসিক থেকে অ্যাডভান্স",
+                subject: "Electrical & Electronics",
+                category: "engineering",
+                level: "Undergraduate",
+                summary: "নোডাল, মেশ অ্যানালাইসিস ও সার্কিট সলভিংয়ের ধাপে ধাপে গাইডলাইন।",
+                link: "https://www.facebook.com/srijonischool"
+            },
+            {
+                id: "calculus-diff-1",
+                title: "Calculus — লিমিট, ডেরিভেটিভ ও অ্যাপ্লিকেশন",
+                subject: "Mathematics",
+                category: "science-math",
+                level: "Core Math",
+                summary: "ক্যালকুলাসের মূল ভিত্তি ও গাণিতিক সমস্যা সমাধানের সহজ কৌশল।",
+                link: "https://www.facebook.com/srijonischool"
+            },
+            {
+                id: "physics-mechanics-1",
+                title: "Classical Mechanics — গতি ও বলবিদ্যা",
+                subject: "Physics",
+                category: "science-math",
+                level: "Science & Engineering",
+                summary: "নিউটনের সূত্র, কাজ-ক্ষমতা-শক্তি এবং ঘূর্ণন গতির পরিষ্কার ধারণা।",
+                link: "https://www.facebook.com/srijonischool"
+            },
+            {
+                id: "study-guide-1",
+                title: "পরীক্ষার প্রস্তুতি ও রেফারেন্স বই ব্যবহারের কৌশল",
+                subject: "Study & Career Guidance",
+                category: "academic",
+                level: "All Students",
+                summary: "কম সময়ে সিলেবাস গোছানো এবং সঠিক রেফারেন্স বই থেকে পড়ার কার্যকর পদ্ধতি।",
+                link: "https://www.facebook.com/srijonischool"
+            }
+        ];
+
+        let activeCat = "all";
+        let searchQuery = "";
+
+        const themeBtn = document.getElementById('theme-toggle-btn');
+        const themeIcon = document.getElementById('theme-icon');
+        function syncIcon() {
+            themeIcon.className = document.documentElement.classList.contains('dark') ? 'fa-solid fa-sun text-sm sm:text-base' : 'fa-solid fa-moon text-sm sm:text-base';
+        }
+        syncIcon();
+        themeBtn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('ss_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+            syncIcon();
+        });
+
+        const grid = document.getElementById('classes-grid');
+        function renderClasses() {
+            const q = searchQuery.trim().toLowerCase();
+            const filtered = CLASSES_DATA.filter(c => {
+                const matchCat = activeCat === 'all' || c.category === activeCat;
+                const matchSearch = !q || c.title.toLowerCase().includes(q) || c.subject.toLowerCase().includes(q) || c.summary.toLowerCase().includes(q);
+                return matchCat && matchSearch;
+            });
+
+            if (!filtered.length) {
+                grid.innerHTML = '<div class="col-span-full p-8 text-center rounded-2xl bg-slate-50 dark:bg-[#0d1912] text-slate-500">কোনো ক্লাস পাওয়া যায়নি।</div>';
+                return;
+            }
+
+            grid.innerHTML = filtered.map(c => `
+                <div class="bg-white dark:bg-[#0d1912] rounded-2xl border border-slate-200 dark:border-emerald-900/40 p-5 sm:p-6 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-md bg-mintSoft dark:bg-emerald-950 text-brandGreen text-xs font-en font-semibold">${c.subject}</span>
+                            <span class="text-xs font-en text-slate-500 dark:text-slate-400">${c.level}</span>
+                        </div>
+                        <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug mb-2">${c.title}</h2>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${c.summary}</p>
+                    </div>
+                    <a href="${c.link}" target="_blank" rel="noopener noreferrer"
+                       class="mt-5 w-full py-3 px-4 rounded-xl bg-mintSoft dark:bg-emerald-950/80 hover:bg-brandGreen text-brandGreen hover:text-white font-semibold text-sm border border-brandGreen/30 transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-play-circle"></i>
+                        <span>ক্লাস দেখুন</span>
+                    </a>
+                </div>
+            `).join('');
+        }
+        renderClasses();
+
+        document.querySelectorAll('.c-filter').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.c-filter').forEach(b => {
+                    b.className = "c-filter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200";
+                });
+                btn.className = "c-filter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brandGreen text-white";
+                activeCat = btn.getAttribute('data-cat');
+                renderClasses();
+            });
+        });
+
+        document.getElementById('class-search').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderClasses();
+        });
+    </script>
+</body>
+</html>

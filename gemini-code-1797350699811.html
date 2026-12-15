@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>বুকহাউস — সৃজনীস্কুল (Srijonischool Bookhouse)</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brandGreen: '#109e47',
+                        brandGreenDark: '#0b7a36',
+                        brandRed: '#e11d24',
+                        brandRedDark: '#be1219',
+                        mintSoft: '#f0fdf4',
+                    },
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', '"Inter"', 'sans-serif'],
+                        en: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            font-family: 'Hind Siliguri', 'Inter', sans-serif;
+        }
+    </style>
+
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem('ss_theme');
+            if (savedTheme === 'light') {
+                document.documentElement.classList.remove('dark');
+            } else {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
+</head>
+<body class="min-h-screen antialiased bg-white text-slate-800 dark:bg-[#060c09] dark:text-slate-100 selection:bg-brandGreen selection:text-white transition-colors duration-200 pb-16">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 bg-white/95 dark:bg-[#0b1510]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-emerald-900/40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+            <a href="https://sites.google.com/view/srijonischoolbookhouseofficial" target="_top" class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-brandRed text-white flex items-center justify-center text-base sm:text-lg shadow-sm">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <div>
+                    <span class="block text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-none">
+                        Srijoni<span class="text-brandRed">Bookhouse</span>
+                    </span>
+                    <span class="block text-[11px] sm:text-xs text-brandGreen mt-0.5">সৃজনীস্কুল বুকহাউস</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6 text-[15px] font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap">
+                <a href="https://sites.google.com/view/srijonischoolbookhouseofficial" target="_top" class="hover:text-brandGreen transition-colors">হোম</a>
+                <a href="https://sites.google.com/view/srijonischoolbookhouseofficial/classes" target="_top" class="hover:text-brandGreen transition-colors">ক্লাস</a>
+                <a href="https://sites.google.com/view/srijonischoolbookhouseofficial/%E0%A6%AC%E0%A6%87%E0%A6%98%E0%A6%B0" target="_top" class="text-brandRed font-bold">বুকহাউস</a>
+            </nav>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="theme-toggle-btn" type="button" aria-label="Toggle Dark/Light Mode"
+                        class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-amber-500 dark:text-amber-300 flex items-center justify-center">
+                    <i id="theme-icon" class="fa-solid fa-sun text-sm sm:text-base"></i>
+                </button>
+                <button type="button" onclick="openCart()"
+                        class="inline-flex items-center gap-1.5 sm:gap-2 bg-brandGreen hover:bg-brandGreenDark text-white font-semibold text-xs sm:text-sm px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl transition-all whitespace-nowrap">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span>কার্ট</span>
+                    <span id="cart-badge" class="bg-white text-brandGreen font-en font-bold text-xs px-1.5 sm:px-2 py-0.5 rounded-full">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Bookhouse Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10">
+            <div>
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 dark:bg-red-950/70 text-brandRed text-xs font-bold mb-2.5">
+                    <i class="fa-solid fa-book-bookmark"></i>
+                    <span>Srijonischool Bookhouse</span>
+                </span>
+                <h1 class="text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-2">
+                    বুকহাউস বইয়ের তালিকা
+                </h1>
+                <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base max-w-2xl">
+                    পছন্দের বই কার্টে যোগ করে সহজেই অর্ডার কনফার্ম করুন।
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+                <input id="book-search" type="search" placeholder="বই বা লেখকের নাম খুঁজুন..."
+                       class="w-full sm:w-64 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0d1912] text-sm outline-none focus:border-brandGreen">
+                <div class="flex flex-wrap gap-2" id="cat-filters">
+                    <button data-cat="all" class="b-filter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brandGreen text-white">সব</button>
+                    <button data-cat="engineering" class="b-filter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Engineering</button>
+                    <button data-cat="physics-math" class="b-filter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Physics & Math</button>
+                    <button data-cat="general" class="b-filter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">General</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="bookhouse-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </main>
+
+    <!-- Mobile-Safe Cart & Checkout Modal -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-xs overflow-y-auto p-3 sm:p-6">
+        <div class="mx-auto my-2 sm:my-6 bg-white dark:bg-[#0d1912] w-full max-w-lg rounded-2xl p-4 sm:p-6 pb-16 shadow-2xl border border-slate-200 dark:border-emerald-900/50">
+            <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-200 dark:border-emerald-900/40">
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <i class="fa-solid fa-cart-shopping text-brandGreen"></i>
+                    <span>বুকহাউস কার্ট</span>
+                </h2>
+                <button type="button" onclick="closeCart()" aria-label="Close Cart"
+                        class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="cart-list" class="space-y-2.5 mb-5 max-h-52 overflow-y-auto pr-1"></div>
+
+            <form id="checkout-form" class="space-y-3.5 border-t border-slate-200 dark:border-emerald-900/40 pt-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input id="c-name" type="text" required placeholder="আপনার নাম *"
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#08100c] text-sm outline-none focus:border-brandGreen">
+                    <input id="c-phone" type="tel" required placeholder="মোবাইল নম্বর *"
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#08100c] text-sm font-en outline-none focus:border-brandGreen">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <select id="c-zone" onchange="renderCart()"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#08100c] text-sm outline-none focus:border-brandGreen">
+                        <option value="dhaka">ঢাকার ভেতরে (৳60)</option>
+                        <option value="outside">ঢাকার বাইরে (৳110)</option>
+                    </select>
+                    <input id="c-address" type="text" required placeholder="ডেলিভারি ঠিকানা *"
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#08100c] text-sm outline-none focus:border-brandGreen">
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#122219] space-y-1.5 text-sm">
+                    <div class="flex justify-between"><span>বইয়ের মূল্য:</span><strong id="c-sub" class="font-en">৳0</strong></div>
+                    <div class="flex justify-between"><span>ডেলিভারি:</span><strong id="c-del" class="font-en">৳0</strong></div>
+                    <div class="flex justify-between pt-2 border-t border-slate-200 dark:border-emerald-800/40 text-base">
+                        <span>সর্বমোট বিল:</span><strong id="c-tot" class="text-brandGreen font-en">৳0</strong>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-brandGreen hover:bg-brandGreenDark text-white font-bold text-sm shadow-md">
+                    অর্ডার কনফার্ম করুন
+                </button>
+            </form>
+
+            <div id="order-box" class="hidden mt-4 p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/80 border border-brandGreen/40 space-y-3 text-sm">
+                <div id="order-summary"></div>
+                <a id="wa-order-btn" href="#" target="_blank" rel="noopener noreferrer"
+                   class="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] text-white font-bold py-2.5 px-4 rounded-xl text-xs">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>WhatsApp-এ অর্ডার পাঠান</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const BOOKS_DATA = [
+            {
+                id: "thermodynamics",
+                title: "Thermodynamics: An Engineering Approach",
+                author: "Yunus A. Çengel, Michael A. Boles",
+                category: "engineering",
+                badge: "Mechanical & Engineering",
+                price: 450,
+                stock: "In Stock",
+                description: "মেকানিক্যাল ও ইঞ্জিনিয়ারিং শিক্ষার্থীদের জন্য থার্মোডাইনামিক্সের মূল রেফারেন্স বই।"
+            },
+            {
+                id: "circuit-theory",
+                title: "Electronic Devices and Circuit Theory",
+                author: "Robert L. Boylestad, Louis Nashelsky",
+                category: "engineering",
+                badge: "Electrical & Electronics",
+                price: 420,
+                stock: "In Stock",
+                description: "ইলেকট্রিক্যাল ও ইলেকট্রনিক্স (EEE) বিভাগের শিক্ষার্থীদের জন্য সার্কিট থিওরির অপরিহার্য বই।"
+            },
+            {
+                id: "calculus",
+                title: "Calculus: Early Transcendentals",
+                author: "Howard Anton, Irl Bivens, Stephen Davis",
+                category: "physics-math",
+                badge: "Mathematics",
+                price: 390,
+                stock: "In Stock",
+                description: "বিশ্ববিদ্যালয় পর্যায়ের গণিত ও ইঞ্জিনিয়ারিং ক্যালকুলাস কোর্সের বিশ্বখ্যাত পাঠ্যবই।"
+            },
+            {
+                id: "physics-hr",
+                title: "Physics (Part-I & II)",
+                author: "David Halliday, Robert Resnick",
+                category: "physics-math",
+                badge: "Physics",
+                price: 410,
+                stock: "In Stock",
+                description: "পদার্থবিজ্ঞানের মৌলিক ধারণা ও গাণিতিক সমস্যা সমাধানের ক্ল্যাসিক ও নির্ভরযোগ্য বই।"
+            },
+            {
+                id: "complex-analysis",
+                title: "Mathematical Analysis / Complex Analysis",
+                author: "Standard University Reference Editions",
+                category: "physics-math",
+                badge: "Higher Mathematics",
+                price: 360,
+                stock: "In Stock",
+                description: "উচ্চতর গণিত ও স্নাতক পর্যায়ের শিক্ষার্থীদের জন্য রিয়েল ও কমপ্লেক্স অ্যানালাইসিসের বই।"
+            },
+            {
+                id: "teach-yourself",
+                title: "Teach Yourself Series & Academic Guides",
+                author: "Self-Study & Skill Enhancement",
+                category: "general",
+                badge: "Self-Study & Guides",
+                price: 280,
+                stock: "In Stock",
+                description: "নিজে নিজে ভাষা, বিজ্ঞান ও বিভিন্ন একাডেমিক দক্ষতা অর্জনের জনপ্রিয় সিরিজ ও গাইড বই।"
+            }
+        ];
+
+        const ADMIN_WHATSAPP = "8801943564066";
+        let activeCat = "all";
+        let searchQuery = "";
+        let cart = [];
+
+        const themeBtn = document.getElementById('theme-toggle-btn');
+        const themeIcon = document.getElementById('theme-icon');
+        function syncIcon() {
+            themeIcon.className = document.documentElement.classList.contains('dark') ? 'fa-solid fa-sun text-sm sm:text-base' : 'fa-solid fa-moon text-sm sm:text-base';
+        }
+        syncIcon();
+        themeBtn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('ss_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+            syncIcon();
+        });
+
+        const grid = document.getElementById('bookhouse-grid');
+        function renderBooks() {
+            const q = searchQuery.trim().toLowerCase();
+            const filtered = BOOKS_DATA.filter(b => {
+                const matchCat = activeCat === 'all' || b.category === activeCat;
+                const matchSearch = !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q) || b.description.toLowerCase().includes(q);
+                return matchCat && matchSearch;
+            });
+
+            if (!filtered.length) {
+                grid.innerHTML = '<div class="col-span-full p-8 text-center rounded-2xl bg-slate-50 dark:bg-[#0d1912] text-slate-500">কোনো বই পাওয়া যায়নি।</div>';
+                return;
+            }
+
+            grid.innerHTML = filtered.map(b => `
+                <div class="bg-white dark:bg-[#0d1912] rounded-2xl border border-slate-200 dark:border-emerald-900/40 p-5 sm:p-6 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-md bg-mintSoft dark:bg-emerald-950 text-brandGreen text-xs font-en font-semibold">${b.badge}</span>
+                            <span class="text-xs font-en font-semibold text-emerald-600 dark:text-emerald-400">${b.stock}</span>
+                        </div>
+                        <div class="flex items-start justify-between gap-2 mb-1">
+                            <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white font-en leading-snug">${b.title}</h2>
+                            <span class="font-bold text-brandGreen font-en shrink-0 text-base">৳${b.price}</span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-en mb-3">${b.author}</p>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${b.description}</p>
+                    </div>
+                    <button type="button" onclick="addToCart('${b.id}')"
+                            class="mt-5 w-full py-3 px-4 rounded-xl bg-mintSoft dark:bg-emerald-950/80 hover:bg-brandGreen text-brandGreen hover:text-white font-semibold text-sm border border-brandGreen/30 transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        <span>কার্টে যোগ করুন</span>
+                    </button>
+                </div>
+            `).join('');
+        }
+        renderBooks();
+
+        document.querySelectorAll('.b-filter').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.b-filter').forEach(b => {
+                    b.className = "b-filter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200";
+                });
+                btn.className = "b-filter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brandGreen text-white";
+                activeCat = btn.getAttribute('data-cat');
+                renderBooks();
+            });
+        });
+
+        document.getElementById('book-search').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderBooks();
+        });
+
+        const drawer = document.getElementById('cart-drawer');
+        function openCart() {
+            renderCart();
+            drawer.classList.remove('hidden');
+            drawer.scrollTop = 0;
+        }
+        function closeCart() {
+            drawer.classList.add('hidden');
+        }
+        drawer.addEventListener('click', (e) => {
+            if (e.target === drawer) closeCart();
+        });
+
+        function addToCart(id) {
+            const book = BOOKS_DATA.find(b => b.id === id);
+            if (!book) return;
+            const found = cart.find(i => i.id === id);
+            if (found) found.qty += 1;
+            else cart.push({ id: book.id, title: book.title, price: book.price, qty: 1 });
+            updateBadge();
+            openCart();
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+            updateBadge();
+            renderCart();
+        }
+
+        function updateBadge() {
+            document.getElementById('cart-badge').textContent = cart.reduce((s, i) => s + i.qty, 0);
+        }
+
+        function renderCart() {
+            const listEl = document.getElementById('cart-list');
+            if (!cart.length) {
+                listEl.innerHTML = '<div class="p-4 rounded-xl bg-slate-50 dark:bg-[#122219] text-sm text-slate-500 text-center">কার্ট খালি আছে।</div>';
+                document.getElementById('c-sub').textContent = '৳0';
+                document.getElementById('c-del').textContent = '৳0';
+                document.getElementById('c-tot').textContent = '৳0';
+                return;
+            }
+            listEl.innerHTML = cart.map(i => `
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#122219] border border-slate-200 dark:border-emerald-900/40 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <p class="font-bold text-xs sm:text-sm truncate font-en">${i.title}</p>
+                        <p class="text-xs text-slate-500 font-en">৳${i.price} × ${i.qty} = <strong class="text-brandGreen">৳${i.price * i.qty}</strong></p>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button type="button" onclick="changeQty('${i.id}', -1)" class="w-7 h-7 rounded bg-slate-200 dark:bg-slate-800 text-xs font-bold">-</button>
+                        <span class="w-5 text-center text-xs font-en">${i.qty}</span>
+                        <button type="button" onclick="changeQty('${i.id}', 1)" class="w-7 h-7 rounded bg-slate-200 dark:bg-slate-800 text-xs font-bold">+</button>
+                    </div>
+                </div>
+            `).join('');
+
+            const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            const del = document.getElementById('c-zone').value === 'dhaka' ? 60 : 110;
+            document.getElementById('c-sub').textContent = '৳' + sub;
+            document.getElementById('c-del').textContent = '৳' + del;
+            document.getElementById('c-tot').textContent = '৳' + (sub + del);
+        }
+
+        document.getElementById('checkout-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!cart.length) return alert('আগে কার্টে বই যোগ করুন।');
+            const name = document.getElementById('c-name').value.trim();
+            const phone = document.getElementById('c-phone').value.trim();
+            const zone = document.getElementById('c-zone').value;
+            const addr = document.getElementById('c-address').value.trim();
+            const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            const del = zone === 'dhaka' ? 60 : 110;
+            const tot = sub + del;
+
+            const msg =
+                `🔔 নতুন বুকহাউস অর্ডার\n` +
+                `গ্রাহক: ${name} (${phone})\n` +
+                `এলাকা: ${zone === 'dhaka' ? 'ঢাকার ভেতরে' : 'ঢাকার বাইরে'}\n` +
+                `ঠিকানা: ${addr}\n\n` +
+                cart.map((i, idx) => `${idx + 1}. ${i.title} × ${i.qty} (৳${i.price * i.qty})`).join('\n') +
+                `\nডেলিভারি: ৳${del}\nসর্বমোট: ৳${tot}`;
+
+            document.getElementById('order-summary').innerHTML =
+                `<p class="font-bold text-brandGreen dark:text-emerald-300">অর্ডার কনফার্ম হয়েছে!</p>` +
+                `<p><strong>গ্রাহক:</strong> ${name} (${phone})</p>` +
+                `<p><strong>সর্বমোট বিল:</strong> <span class="font-en font-bold">৳${tot}</span></p>`;
+
+            const waUrl = `https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+            document.getElementById('wa-order-btn').href = waUrl;
+            document.getElementById('order-box').classList.remove('hidden');
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+            cart = [];
+            updateBadge();
+            renderCart();
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
