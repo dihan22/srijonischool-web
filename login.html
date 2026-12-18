@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Login — সৃজনীস্কুল</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>body { font-family: 'Hind Siliguri', sans-serif; }</style>
+</head>
+<body class="min-h-screen bg-[#060c09] text-slate-100 flex items-center justify-center p-4">
+  <div class="w-full max-w-md bg-[#0d1912] border border-emerald-900/50 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-5">
+    <div class="text-center space-y-1">
+      <h1 class="text-2xl font-bold text-white">সৃজনীস্কুল স্টুডেন্ট লগইন</h1>
+      <p class="text-sm text-slate-400">আপনার প্রদত্ত Student ID ও পাসওয়ার্ড দিয়ে প্রবেশ করুন।</p>
+    </div>
+
+    <form id="login-form" class="space-y-4">
+      <div>
+        <label class="block text-xs text-slate-300 mb-1.5">Student ID</label>
+        <input id="student-id" type="text" required placeholder="যেমন: SS-101"
+               class="w-full px-4 py-2.5 rounded-xl bg-[#08100c] border border-slate-700 text-sm text-white outline-none focus:border-[#109e47]" />
+      </div>
+      <div>
+        <label class="block text-xs text-slate-300 mb-1.5">Password</label>
+        <input id="password" type="password" required placeholder="আপনার পাসওয়ার্ড"
+               class="w-full px-4 py-2.5 rounded-xl bg-[#08100c] border border-slate-700 text-sm text-white outline-none focus:border-[#109e47]" />
+      </div>
+      <button id="login-btn" type="submit"
+              class="w-full py-3 rounded-xl bg-[#109e47] hover:bg-[#0b7a36] text-white font-bold text-sm transition-colors">
+        লগইন করুন
+      </button>
+      <p id="err" class="text-sm text-red-400 text-center hidden"></p>
+    </form>
+
+    <div class="pt-3 border-t border-emerald-900/40 text-center">
+      <a href="index.html" class="text-xs text-emerald-400 hover:underline">← হোম পেজে ফিরে যান</a>
+    </div>
+  </div>
+
+  <script>
+    const AUTH_API_URL = "https://script.google.com/macros/s/AKfycbwkG26QhinFwheYO47Id3GB4cmKS2SqwNu0LOplpPDzEUB9V0-VEK-8CROwLOVW3euJ/exec";
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = document.getElementById('err');
+      const btn = document.getElementById('login-btn');
+      err.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'যাচাই করা হচ্ছে...';
+
+      try {
+        const res = await fetch(AUTH_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            student_id: document.getElementById('student-id').value.trim(),
+            password: document.getElementById('password').value
+          })
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          err.textContent = data.message || 'লগইন ব্যর্থ হয়েছে।';
+          err.classList.remove('hidden');
+          return;
+        }
+        sessionStorage.setItem('ss_session', JSON.stringify(data.user));
+        window.location.href = 'dashboard.html';
+      } catch {
+        err.textContent = 'সার্ভারে সংযোগ করা যায়নি।';
+        err.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'লগইন করুন';
+      }
+    });
+  </script>
+</body>
+</html>
