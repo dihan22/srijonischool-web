@@ -103,7 +103,7 @@
                 <h1 class="text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-2">
                     বুকহাউস বইয়ের তালিকা
                 </h1>
-                <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base max-w-2xl">
+                <p id="sheet-status" class="text-slate-600 dark:text-slate-300 text-sm sm:text-base max-w-2xl">
                     পছন্দের বই কার্টে যোগ করে সহজেই অর্ডার কনফার্ম করুন।
                 </p>
             </div>
@@ -181,7 +181,9 @@
     </div>
 
     <script>
-        const BOOKS_DATA = [
+        const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTI83_CLABmysstLITPLgXYmVge9WpbRbjt3ANi_xII_GEy4pfYk9gNy52wFr_uiDXuitrCYDpt02pp/pub?gid=0&single=true&output=csv";
+
+        const FALLBACK_BOOKS = [
             {
                 id: "thermodynamics",
                 title: "Thermodynamics: An Engineering Approach",
@@ -190,6 +192,7 @@
                 badge: "Mechanical & Engineering",
                 price: 450,
                 stock: "In Stock",
+                image: "",
                 description: "মেকানিক্যাল ও ইঞ্জিনিয়ারিং শিক্ষার্থীদের জন্য থার্মোডাইনামিক্সের মূল রেফারেন্স বই।"
             },
             {
@@ -200,6 +203,7 @@
                 badge: "Electrical & Electronics",
                 price: 420,
                 stock: "In Stock",
+                image: "",
                 description: "ইলেকট্রিক্যাল ও ইলেকট্রনিক্স (EEE) বিভাগের শিক্ষার্থীদের জন্য সার্কিট থিওরির অপরিহার্য বই।"
             },
             {
@@ -210,41 +214,13 @@
                 badge: "Mathematics",
                 price: 390,
                 stock: "In Stock",
+                image: "",
                 description: "বিশ্ববিদ্যালয় পর্যায়ের গণিত ও ইঞ্জিনিয়ারিং ক্যালকুলাস কোর্সের বিশ্বখ্যাত পাঠ্যবই।"
-            },
-            {
-                id: "physics-hr",
-                title: "Physics (Part-I & II)",
-                author: "David Halliday, Robert Resnick",
-                category: "physics-math",
-                badge: "Physics",
-                price: 410,
-                stock: "In Stock",
-                description: "পদার্থবিজ্ঞানের মৌলিক ধারণা ও গাণিতিক সমস্যা সমাধানের ক্ল্যাসিক ও নির্ভরযোগ্য বই।"
-            },
-            {
-                id: "complex-analysis",
-                title: "Mathematical Analysis / Complex Analysis",
-                author: "Standard University Reference Editions",
-                category: "physics-math",
-                badge: "Higher Mathematics",
-                price: 360,
-                stock: "In Stock",
-                description: "উচ্চতর গণিত ও স্নাতক পর্যায়ের শিক্ষার্থীদের জন্য রিয়েল ও কমপ্লেক্স অ্যানালাইসিসের বই।"
-            },
-            {
-                id: "teach-yourself",
-                title: "Teach Yourself Series & Academic Guides",
-                author: "Self-Study & Skill Enhancement",
-                category: "general",
-                badge: "Self-Study & Guides",
-                price: 280,
-                stock: "In Stock",
-                description: "নিজে নিজে ভাষা, বিজ্ঞান ও বিভিন্ন একাডেমিক দক্ষতা অর্জনের জনপ্রিয় সিরিজ ও গাইড বই।"
             }
         ];
 
         const ADMIN_WHATSAPP = "8801943564066";
+        let BOOKS_DATA = [...FALLBACK_BOOKS];
         let activeCat = "all";
         let searchQuery = "";
         let cart = [];
@@ -260,6 +236,69 @@
             localStorage.setItem('ss_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
             syncIcon();
         });
+
+        function parseCSVLine(line) {
+            const out = [];
+            let cur = '';
+            let inQuotes = false;
+            for (let i = 0; i < line.length; i++) {
+                const ch = line[i];
+                if (ch === '"') {
+                    if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+                    else inQuotes = !inQuotes;
+                } else if (ch === ',' && !inQuotes) {
+                    out.push(cur.trim());
+                    cur = '';
+                } else {
+                    cur += ch;
+                }
+            }
+            out.push(cur.trim());
+            return out;
+        }
+
+        function csvToBooks(csvText) {
+            const lines = csvText.split(/\r?\n/).filter(l => l.trim());
+            if (lines.length < 2) return [];
+            const headers = parseCSVLine(lines[0]).map(h => h.toLowerCase());
+            return lines.slice(1).map((line, idx) => {
+                const vals = parseCSVLine(line);
+                const row = {};
+                headers.forEach((h, i) => { row[h] = vals[i] || ''; });
+                if (!row.title) return null;
+                return {
+                    id: row.id || `book-${idx + 1}`,
+                    title: row.title,
+                    author: row.author || '',
+                    category: (row.category || 'general').toLowerCase(),
+                    badge: row.badge || 'Bookhouse',
+                    price: Number(String(row.price || '0').replace(/[^\d.]/g, '')) || 0,
+                    stock: row.stock || 'In Stock',
+                    image: row.image || '',
+                    description: row.description || ''
+                };
+            }).filter(Boolean);
+        }
+
+        async function loadBooksFromSheet() {
+            const statusEl = document.getElementById('sheet-status');
+            renderBooks();
+            if (!SHEET_CSV_URL) return;
+            try {
+                const sep = SHEET_CSV_URL.includes('?') ? '&' : '?';
+                const res = await fetch(`${SHEET_CSV_URL}${sep}t=${Date.now()}`);
+                if (!res.ok) throw new Error('Sheet fetch failed');
+                const text = await res.text();
+                const parsed = csvToBooks(text);
+                if (parsed.length) {
+                    BOOKS_DATA = parsed;
+                    renderBooks();
+                    statusEl.textContent = `Google Sheet থেকে ${parsed.length}টি বই লাইভ লোড হয়েছে।`;
+                }
+            } catch (err) {
+                statusEl.textContent = 'শিট লোড করা যায়নি; ডিফল্ট তালিকা দেখানো হচ্ছে।';
+            }
+        }
 
         const grid = document.getElementById('bookhouse-grid');
         function renderBooks() {
@@ -278,6 +317,12 @@
             grid.innerHTML = filtered.map(b => `
                 <div class="bg-white dark:bg-[#0d1912] rounded-2xl border border-slate-200 dark:border-emerald-900/40 p-5 sm:p-6 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
                     <div>
+                        <div class="w-full h-48 mb-4 rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-900 flex items-center justify-center border border-slate-200/70 dark:border-emerald-900/30">
+                            ${b.image
+                                ? `<img src="${b.image}" alt="${b.title}" loading="lazy" class="w-full h-full object-contain p-2" onerror="this.parentElement.innerHTML='<i class=\\'fa-solid fa-book text-3xl text-slate-400\\'></i>'">`
+                                : `<i class="fa-solid fa-book text-3xl text-slate-400"></i>`
+                            }
+                        </div>
                         <div class="flex items-center justify-between gap-2 mb-3">
                             <span class="px-2.5 py-1 rounded-md bg-mintSoft dark:bg-emerald-950 text-brandGreen text-xs font-en font-semibold">${b.badge}</span>
                             <span class="text-xs font-en font-semibold text-emerald-600 dark:text-emerald-400">${b.stock}</span>
@@ -297,7 +342,6 @@
                 </div>
             `).join('');
         }
-        renderBooks();
 
         document.querySelectorAll('.b-filter').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -415,6 +459,8 @@
             renderCart();
             e.target.reset();
         });
+
+        loadBooksFromSheet();
     </script>
 </body>
 </html>
