@@ -9,19 +9,39 @@
   <style>body { font-family: 'Hind Siliguri', sans-serif; }</style>
 </head>
 <body class="min-h-screen bg-[#060c09] text-slate-100 p-4 sm:p-8">
-  <div class="max-w-4xl mx-auto space-y-6">
+  <div class="max-w-6xl mx-auto space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-4 bg-[#0d1912] border border-emerald-900/50 rounded-2xl p-5">
       <div>
         <h1 id="welcome" class="text-xl sm:text-2xl font-bold text-white">স্বাগতম</h1>
         <p id="meta" class="text-xs sm:text-sm text-emerald-400 mt-1"></p>
       </div>
-      <button id="logout-btn" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold">
-        লগআউট
-      </button>
+      <div class="flex items-center gap-3">
+        <a href="classes.html" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 text-sm font-semibold">
+          ক্লাস পেজ
+        </a>
+        <button id="logout-btn" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold">
+          লগআউট
+        </button>
+      </div>
     </div>
 
-    <div id="player-box" class="bg-[#0d1912] border border-emerald-900/50 rounded-2xl p-5">
-      <p class="text-sm text-slate-300">কোর্স কনটেন্ট লোড হচ্ছে...</p>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Video Player -->
+      <div class="lg:col-span-2 bg-[#0d1912] border border-emerald-900/50 rounded-2xl p-5 space-y-3">
+        <h2 id="lesson-title" class="text-lg font-bold text-white">কোর্স ভিডিও লোড হচ্ছে...</h2>
+        <div id="player-box" class="aspect-video rounded-xl overflow-hidden bg-black flex items-center justify-center">
+          <p class="text-sm text-slate-400">প্লেয়ার প্রস্তুত হচ্ছে...</p>
+        </div>
+      </div>
+
+      <!-- Playlist -->
+      <div class="bg-[#0d1912] border border-emerald-900/50 rounded-2xl p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-bold text-white">কোর্স প্লেলিস্ট</h2>
+          <span id="lesson-count" class="text-xs text-emerald-400 font-semibold">0টি লেকচার</span>
+        </div>
+        <div id="playlist" class="space-y-2 max-h-[460px] overflow-y-auto pr-1"></div>
+      </div>
     </div>
   </div>
 
@@ -33,11 +53,42 @@
     document.getElementById('welcome').textContent = `স্বাগতম, ${user.name || 'Student'} (${user.studentId || ''})`;
     document.getElementById('meta').textContent = `Course: ${user.courseId || '-'}  |  মেয়াদ: ${user.expiryDate || '-'}`;
 
-    const box = document.getElementById('player-box');
-    if (user.videoUrl) {
-      box.innerHTML = `<div class="aspect-video rounded-xl overflow-hidden bg-black"><iframe src="${user.videoUrl}" class="w-full h-full" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>`;
+    const lessons = Array.isArray(user.lessons) && user.lessons.length
+      ? user.lessons
+      : (user.videoUrl ? [{ lessonNo: 1, title: 'Course Lecture', embedUrl: user.videoUrl }] : []);
+
+    const playlistEl = document.getElementById('playlist');
+    const titleEl = document.getElementById('lesson-title');
+    const boxEl = document.getElementById('player-box');
+    const countEl = document.getElementById('lesson-count');
+
+    countEl.textContent = `${lessons.length}টি লেকচার`;
+
+    function selectLesson(index) {
+      const item = lessons[index];
+      if (!item) return;
+
+      titleEl.textContent = `${item.lessonNo}. ${item.title}`;
+      boxEl.innerHTML = `<iframe src="${item.embedUrl}" class="w-full h-full" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+
+      document.querySelectorAll('.lesson-btn').forEach((btn, idx) => {
+        btn.className = idx === index
+          ? 'lesson-btn w-full text-left px-3.5 py-2.5 rounded-xl bg-[#109e47] text-white text-sm font-semibold transition-colors'
+          : 'lesson-btn w-full text-left px-3.5 py-2.5 rounded-xl bg-[#08100c] hover:bg-emerald-950/70 text-slate-200 border border-emerald-900/40 text-sm transition-colors';
+      });
+    }
+
+    if (!lessons.length) {
+      titleEl.textContent = 'কোনো ভিডিও পাওয়া যায়নি';
+      boxEl.innerHTML = `<p class="text-sm text-amber-300 p-4 text-center">Courses ট্যাবে এই কোর্সের (${user.courseId || '-'}) জন্য এখনো ভিডিও লিংক যুক্ত করা হয়নি।</p>`;
+      playlistEl.innerHTML = `<p class="text-xs text-slate-400">প্লেলিস্ট খালি।</p>`;
     } else {
-      box.innerHTML = `<p class="text-sm text-amber-300">আপনার অ্যাকাউন্টে এখনো কোনো কোর্স ভিডিও লিংক যুক্ত করা হয়নি।</p>`;
+      playlistEl.innerHTML = lessons.map((l, idx) => `
+        <button type="button" class="lesson-btn w-full text-left px-3.5 py-2.5 rounded-xl bg-[#08100c] text-slate-200 border border-emerald-900/40 text-sm transition-colors" onclick="selectLesson(${idx})">
+          <span class="font-bold">${l.lessonNo}.</span> ${l.title}
+        </button>
+      `).join('');
+      selectLesson(0);
     }
 
     document.getElementById('logout-btn').addEventListener('click', () => {
