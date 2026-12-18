@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard — সৃজনীস্কুল</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>body { font-family: 'Hind Siliguri', sans-serif; }</style>
+</head>
+<body class="min-h-screen bg-[#060c09] text-slate-100 p-4 sm:p-8">
+  <div class="max-w-4xl mx-auto space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-4 bg-[#0d1912] border border-emerald-900/50 rounded-2xl p-5">
+      <div>
+        <h1 id="welcome" class="text-xl sm:text-2xl font-bold text-white">স্বাগতম</h1>
+        <p id="meta" class="text-xs sm:text-sm text-emerald-400 mt-1"></p>
+      </div>
+      <button id="logout-btn" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold">
+        লগআউট
+      </button>
+    </div>
+
+    <div id="player-box" class="bg-[#0d1912] border border-emerald-900/50 rounded-2xl p-5">
+      <p class="text-sm text-slate-300">কোর্স কনটেন্ট লোড হচ্ছে...</p>
+    </div>
+  </div>
+
+  <script>
+    const raw = sessionStorage.getItem('ss_session');
+    if (!raw) window.location.replace('login.html');
+    const user = JSON.parse(raw || '{}');
+
+    document.getElementById('welcome').textContent = `স্বাগতম, ${user.name || 'Student'} (${user.studentId || ''})`;
+    document.getElementById('meta').textContent = `Course: ${user.courseId || '-'}  |  মেয়াদ: ${user.expiryDate || '-'}`;
+
+    const box = document.getElementById('player-box');
+    if (user.videoUrl) {
+      box.innerHTML = `<div class="aspect-video rounded-xl overflow-hidden bg-black"><iframe src="${user.videoUrl}" class="w-full h-full" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>`;
+    } else {
+      box.innerHTML = `<p class="text-sm text-amber-300">আপনার অ্যাকাউন্টে এখনো কোনো কোর্স ভিডিও লিংক যুক্ত করা হয়নি।</p>`;
+    }
+
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      sessionStorage.removeItem('ss_session');
+      window.location.replace('login.html');
+    });
+  </script>
+</body>
+</html>
