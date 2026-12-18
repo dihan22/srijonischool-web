@@ -6,7 +6,34 @@
   <title>Student Dashboard — সৃজনীস্কুল</title>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
-  <style>body { font-family: 'Hind Siliguri', sans-serif; }</style>
+  <style>
+    body { font-family: 'Hind Siliguri', sans-serif; }
+
+    .watermark-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      user-select: none;
+      z-index: 20;
+      overflow: hidden;
+    }
+
+    .watermark-badge {
+      position: absolute;
+      top: 16%;
+      left: 12%;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.25);
+      color: rgba(255, 255, 255, 0.42);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      transform: rotate(-14deg);
+      transition: top 1.2s ease, left 1.2s ease;
+      white-space: nowrap;
+    }
+  </style>
 </head>
 <body class="min-h-screen bg-[#060c09] text-slate-100 p-4 sm:p-8">
   <div class="max-w-6xl mx-auto space-y-6">
@@ -29,8 +56,13 @@
       <!-- Video Player -->
       <div class="lg:col-span-2 bg-[#0d1912] border border-emerald-900/50 rounded-2xl p-5 space-y-3">
         <h2 id="lesson-title" class="text-lg font-bold text-white">কোর্স ভিডিও লোড হচ্ছে...</h2>
-        <div id="player-box" class="aspect-video rounded-xl overflow-hidden bg-black flex items-center justify-center">
-          <p class="text-sm text-slate-400">প্লেয়ার প্রস্তুত হচ্ছে...</p>
+        <div class="relative aspect-video rounded-xl overflow-hidden bg-black">
+          <div id="player-box" class="w-full h-full flex items-center justify-center">
+            <p class="text-sm text-slate-400">প্লেয়ার প্রস্তুত হচ্ছে...</p>
+          </div>
+          <div class="watermark-layer" aria-hidden="true">
+            <div class="watermark-badge" id="studentWatermark">Srijonischool • GUEST</div>
+          </div>
         </div>
       </div>
 
@@ -51,7 +83,36 @@
     const user = JSON.parse(raw || '{}');
 
     document.getElementById('welcome').textContent = `স্বাগতম, ${user.name || 'Student'} (${user.studentId || ''})`;
-    document.getElementById('meta').textContent = `Course: ${user.courseId || '-'}  |  মেয়াদ: ${user.expiryDate || '-'}`;
+    document.getElementById('meta').textContent = `Course: ${user.courseId || '-'}  |  মেয়াদ: ${user.expiryDate || '-'}`;
+
+    function applyPlayerWatermark(studentId, studentName = '') {
+      const el = document.getElementById('studentWatermark');
+      if (!el) return;
+
+      const cleanId = String(studentId || 'STUDENT').trim().toUpperCase();
+      const cleanName = String(studentName || '').trim();
+      el.textContent = cleanName
+        ? `Srijonischool • ${cleanId} • ${cleanName}`
+        : `Srijonischool • ${cleanId}`;
+
+      const positions = [
+        { top: '16%', left: '12%' },
+        { top: '22%', left: '54%' },
+        { top: '62%', left: '16%' },
+        { top: '56%', left: '50%' },
+        { top: '38%', left: '30%' }
+      ];
+
+      let posIdx = 0;
+      if (window.__wmTimer) clearInterval(window.__wmTimer);
+      window.__wmTimer = setInterval(() => {
+        posIdx = (posIdx + 1) % positions.length;
+        el.style.top = positions[posIdx].top;
+        el.style.left = positions[posIdx].left;
+      }, 7000);
+    }
+
+    applyPlayerWatermark(user.studentId, user.name);
 
     const lessons = Array.isArray(user.lessons) && user.lessons.length
       ? user.lessons
@@ -79,8 +140,8 @@
     }
 
     if (!lessons.length) {
-      titleEl.textContent = 'কোনো ভিডিও পাওয়া যায়নি';
-      boxEl.innerHTML = `<p class="text-sm text-amber-300 p-4 text-center">Courses ট্যাবে এই কোর্সের (${user.courseId || '-'}) জন্য এখনো ভিডিও লিংক যুক্ত করা হয়নি।</p>`;
+      titleEl.textContent = 'কোনো ভিডিও পাওয়া যায়নি';
+      boxEl.innerHTML = `<p class="text-sm text-amber-300 p-4 text-center">Courses ট্যাবে এই কোর্সের (${user.courseId || '-'}) জন্য এখনো ভিডিও লিংক যুক্ত করা হয়নি।</p>`;
       playlistEl.innerHTML = `<p class="text-xs text-slate-400">প্লেলিস্ট খালি।</p>`;
     } else {
       playlistEl.innerHTML = lessons.map((l, idx) => `
