@@ -20,45 +20,59 @@
 
     .watermark-badge {
       position: absolute;
-      top: 16%;
-      left: 12%;
-      padding: 6px 12px;
-      border-radius: 8px;
-      background: rgba(0, 0, 0, 0.25);
-      color: rgba(255, 255, 255, 0.42);
-      font-size: 13px;
+      top: 14%;
+      left: 10%;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: rgba(0, 0, 0, 0.22);
+      color: rgba(255, 255, 255, 0.36);
+      font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
       transform: rotate(-14deg);
       transition: top 1.2s ease, left 1.2s ease;
       white-space: nowrap;
     }
+
+    @media (min-width: 768px) {
+      .watermark-badge {
+        padding: 6px 12px;
+        font-size: 13px;
+      }
+    }
   </style>
 </head>
-<body class="min-h-screen bg-[#060c09] text-slate-100 p-4 sm:p-8">
-  <div class="max-w-6xl mx-auto space-y-6">
-    <div class="flex flex-wrap items-center justify-between gap-4 bg-[#0d1912] border border-emerald-900/50 rounded-2xl p-5">
-      <div>
-        <h1 id="welcome" class="text-xl sm:text-2xl font-bold text-white">স্বাগতম</h1>
-        <p id="meta" class="text-xs sm:text-sm text-emerald-400 mt-1"></p>
+<body class="min-h-screen bg-[#060c09] text-slate-100 p-2.5 sm:p-6 lg:p-8">
+  <div class="max-w-6xl mx-auto space-y-4 sm:space-y-6">
+    <!-- Top Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 bg-[#0d1912] border border-emerald-900/50 rounded-2xl p-3.5 sm:p-5">
+      <div class="min-w-0">
+        <h1 id="welcome" class="text-base sm:text-2xl font-bold text-white truncate">স্বাগতম</h1>
+        <p id="meta" class="text-[11px] sm:text-sm text-emerald-400 mt-0.5 truncate"></p>
       </div>
-      <div class="flex items-center gap-3">
-        <a href="classes.html" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 text-sm font-semibold">
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="classes.html" class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs sm:text-sm font-semibold">
           ক্লাস পেজ
         </a>
-        <button id="logout-btn" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold">
+        <button id="logout-btn" class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold">
           লগআউট
         </button>
       </div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <!-- Video Player -->
-      <div class="lg:col-span-2 bg-[#0d1912] border border-emerald-900/50 rounded-2xl p-5 space-y-3">
-        <h2 id="lesson-title" class="text-lg font-bold text-white">কোর্স ভিডিও লোড হচ্ছে...</h2>
-        <div class="relative aspect-video rounded-xl overflow-hidden bg-black">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
+      <!-- Video Player (Mobile-first top priority) -->
+      <div class="lg:col-span-2 bg-[#0d1912] border border-emerald-900/50 rounded-2xl p-2.5 sm:p-5 space-y-2.5 sm:space-y-3">
+        <div class="flex items-center justify-between gap-2 px-0.5">
+          <h2 id="lesson-title" class="text-sm sm:text-lg font-bold text-white leading-snug">কোর্স ভিডিও লোড হচ্ছে...</h2>
+          <button id="prev-next-hint" type="button" class="lg:hidden text-[11px] text-emerald-400 shrink-0" onclick="document.getElementById('playlist-section').scrollIntoView({behavior:'smooth'})">
+            প্লেলিস্ট ↓
+          </button>
+        </div>
+
+        <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-black">
           <div id="player-box" class="w-full h-full flex items-center justify-center">
-            <p class="text-sm text-slate-400">প্লেয়ার প্রস্তুত হচ্ছে...</p>
+            <p class="text-xs sm:text-sm text-slate-400">প্লেয়ার প্রস্তুত হচ্ছে...</p>
           </div>
           <div class="watermark-layer" aria-hidden="true">
             <div class="watermark-badge" id="studentWatermark">Srijonischool • GUEST</div>
@@ -67,12 +81,12 @@
       </div>
 
       <!-- Playlist -->
-      <div class="bg-[#0d1912] border border-emerald-900/50 rounded-2xl p-5 space-y-3">
+      <div id="playlist-section" class="bg-[#0d1912] border border-emerald-900/50 rounded-2xl p-3.5 sm:p-5 space-y-3">
         <div class="flex items-center justify-between">
-          <h2 class="text-base font-bold text-white">কোর্স প্লেলিস্ট</h2>
+          <h2 class="text-sm sm:text-base font-bold text-white">কোর্স প্লেলিস্ট</h2>
           <span id="lesson-count" class="text-xs text-emerald-400 font-semibold">0টি লেকচার</span>
         </div>
-        <div id="playlist" class="space-y-2 max-h-[460px] overflow-y-auto pr-1"></div>
+        <div id="playlist" class="space-y-2 max-h-[320px] lg:max-h-[460px] overflow-y-auto pr-1"></div>
       </div>
     </div>
   </div>
@@ -85,6 +99,17 @@
     document.getElementById('welcome').textContent = `স্বাগতম, ${user.name || 'Student'} (${user.studentId || ''})`;
     document.getElementById('meta').textContent = `Course: ${user.courseId || '-'}  |  মেয়াদ: ${user.expiryDate || '-'}`;
 
+    function normalizeEmbedUrl(url) {
+      const str = String(url || '').trim();
+      const driveMatch = str.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+      if (driveMatch) return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
+      const openMatch = str.match(/[?&]id=([^&]+)/);
+      if (str.includes('drive.google.com') && openMatch) {
+        return `https://drive.google.com/file/d/${openMatch[1]}/preview`;
+      }
+      return str;
+    }
+
     function applyPlayerWatermark(studentId, studentName = '') {
       const el = document.getElementById('studentWatermark');
       if (!el) return;
@@ -96,11 +121,11 @@
         : `Srijonischool • ${cleanId}`;
 
       const positions = [
-        { top: '16%', left: '12%' },
-        { top: '22%', left: '54%' },
-        { top: '62%', left: '16%' },
-        { top: '56%', left: '50%' },
-        { top: '38%', left: '30%' }
+        { top: '14%', left: '10%' },
+        { top: '20%', left: '48%' },
+        { top: '58%', left: '12%' },
+        { top: '52%', left: '44%' },
+        { top: '34%', left: '24%' }
       ];
 
       let posIdx = 0;
@@ -129,8 +154,9 @@
       const item = lessons[index];
       if (!item) return;
 
+      const safeUrl = normalizeEmbedUrl(item.embedUrl);
       titleEl.textContent = `${item.lessonNo}. ${item.title}`;
-      boxEl.innerHTML = `<iframe src="${item.embedUrl}" class="w-full h-full" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+      boxEl.innerHTML = `<iframe src="${safeUrl}" class="w-full h-full" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`;
 
       document.querySelectorAll('.lesson-btn').forEach((btn, idx) => {
         btn.className = idx === index
@@ -141,7 +167,7 @@
 
     if (!lessons.length) {
       titleEl.textContent = 'কোনো ভিডিও পাওয়া যায়নি';
-      boxEl.innerHTML = `<p class="text-sm text-amber-300 p-4 text-center">Courses ট্যাবে এই কোর্সের (${user.courseId || '-'}) জন্য এখনো ভিডিও লিংক যুক্ত করা হয়নি।</p>`;
+      boxEl.innerHTML = `<p class="text-xs sm:text-sm text-amber-300 p-4 text-center">Courses ট্যাবে এই কোর্সের (${user.courseId || '-'}) জন্য এখনো ভিডিও লিংক যুক্ত করা হয়নি।</p>`;
       playlistEl.innerHTML = `<p class="text-xs text-slate-400">প্লেলিস্ট খালি।</p>`;
     } else {
       playlistEl.innerHTML = lessons.map((l, idx) => `
