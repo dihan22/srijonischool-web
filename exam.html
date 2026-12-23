@@ -39,6 +39,16 @@
 
     <!-- Start Card -->
     <div id="start-card" class="bg-[#0d1912] border border-emerald-900/50 rounded-2xl p-5 space-y-4">
+      <div class="space-y-1.5">
+        <label for="exam-select" class="block text-xs sm:text-sm text-emerald-300 font-semibold">
+          পরীক্ষা নির্বাচন করুন
+        </label>
+        <select id="exam-select" class="w-full sm:w-auto min-w-[280px] px-3.5 py-2.5 rounded-xl bg-[#08100c] border border-emerald-700/60 text-white text-xs sm:text-sm">
+          <option value="BD-LIT-03">BD-LIT-03 — বাংলা সাহিত্য-০৩ ডেমো পরীক্ষা</option>
+          <option value="DEMO-MCQ-01">DEMO-MCQ-01 — ডেমো অনগোয়িং MCQ পরীক্ষা</option>
+        </select>
+      </div>
+
       <h2 class="text-base sm:text-lg font-bold text-white">পরীক্ষার নির্দেশনা</h2>
       <ul class="list-disc list-inside text-xs sm:text-sm text-slate-300 space-y-1.5">
         <li>নির্ধারিত ডেডলাইনের মধ্যে একবারই পরীক্ষা দিতে পারবেন।</li>
@@ -64,7 +74,7 @@
     <!-- Result Card -->
     <div id="result-card" class="hidden bg-[#0d1912] border border-emerald-700/60 rounded-2xl p-5 space-y-2">
       <h2 class="text-lg font-bold text-emerald-300">পরীক্ষা সম্পন্ন হয়েছে</h2>
-      <p id="result-summary" class="text-sm text-slate-200"></p>
+      <div id="result-summary" class="text-sm text-slate-200"></div>
       <a href="dashboard.html" class="inline-block mt-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-semibold">
         ড্যাশবোর্ডে ফিরুন
       </a>
@@ -92,24 +102,54 @@
     document.getElementById('student-info').textContent =
       `Student: ${student.name || 'Student'} (${student.studentId || '-'}) | Course: ${student.courseId || '-'}`;
 
-    const EXAM_CONFIG = {
-      examId: 'DEMO-MCQ-01',
-      title: 'ডেমো অনগোয়িং MCQ পরীক্ষা',
-      deadlineISO: '2026-12-30T23:59:59+06:00',
-      durationSec: 15 * 60,
-      maxTabSwitches: 3,
-      questions: []
+    const EXAM_PRESETS = {
+      'BD-LIT-03': {
+        examId: 'BD-LIT-03',
+        title: 'বাংলা সাহিত্য-০৩ ডেমো পরীক্ষা (লোকসাহিত্য ও আধুনিক যুগের উন্মেষ)',
+        deadlineISO: '2026-12-30T23:59:59+06:00',
+        durationSec: 10 * 60,
+        maxTabSwitches: 3
+      },
+      'DEMO-MCQ-01': {
+        examId: 'DEMO-MCQ-01',
+        title: 'ডেমো অনগোয়িং MCQ পরীক্ষা',
+        deadlineISO: '2026-12-30T23:59:59+06:00',
+        durationSec: 15 * 60,
+        maxTabSwitches: 3
+      }
     };
 
-    document.getElementById('exam-title').textContent = EXAM_CONFIG.title;
-    document.getElementById('deadline-text').textContent =
-      new Date(EXAM_CONFIG.deadlineISO).toLocaleString('bn-BD');
+    const examSelectEl = document.getElementById('exam-select');
+    let currentExam = EXAM_PRESETS[examSelectEl.value] || EXAM_PRESETS['BD-LIT-03'];
+
+    function syncExamHeader(cfg) {
+      currentExam = { ...currentExam, ...cfg };
+      document.getElementById('exam-title').textContent = currentExam.title;
+      if (currentExam.deadlineISO) {
+        document.getElementById('deadline-text').textContent =
+          new Date(currentExam.deadlineISO).toLocaleString('bn-BD');
+      }
+    }
+
+    syncExamHeader(currentExam);
+
+    examSelectEl.addEventListener('change', () => {
+      const selectedId = examSelectEl.value;
+      const preset = EXAM_PRESETS[selectedId] || {
+        examId: selectedId,
+        title: selectedId,
+        deadlineISO: '',
+        durationSec: 15 * 60,
+        maxTabSwitches: 3
+      };
+      syncExamHeader(preset);
+    });
 
     let tabSwitches = 0;
     let blurCount = 0;
     let started = false;
     let submitted = false;
-    let remainingSec = EXAM_CONFIG.durationSec;
+    let remainingSec = currentExam.durationSec;
     let timerInterval = null;
     const answers = {};
 
@@ -152,13 +192,13 @@
 
       tabCountEl.textContent = String(tabSwitches);
 
-      if (tabSwitches > EXAM_CONFIG.maxTabSwitches) {
+      if (tabSwitches > (currentExam.maxTabSwitches || 3)) {
         submitExam('auto_tab_limit');
         return;
       }
 
       warnText.textContent =
-        `আপনি ${tabSwitches} বার ট্যাব/স্ক্রিন ছেড়েছেন (মোট ফোকাস লস: ${blurCount})। সর্বোচ্চ ${EXAM_CONFIG.maxTabSwitches} বারের পর পরীক্ষা অটো-সাবমিট হবে।`;
+        `আপনি ${tabSwitches} বার ট্যাব/স্ক্রিন ছেড়েছেন (মোট ফোকাস লস: ${blurCount})। সর্বোচ্চ ${currentExam.maxTabSwitches || 3} বারের পর পরীক্ষা অটো-সাবমিট হবে।`;
       warnModal.classList.remove('hidden');
     }
 
@@ -179,11 +219,21 @@
 
     document.getElementById('start-btn').addEventListener('click', async () => {
       const startBtn = document.getElementById('start-btn');
+      const activeExamId = examSelectEl.value;
+      const lockKey = `ss_exam_done_${activeExamId}_${student.studentId || 'GUEST'}`;
+
+      if (localStorage.getItem(lockKey)) {
+        alert('আপনি ইতিমধ্যে এই পরীক্ষাটি সাবমিট করেছেন।');
+        return;
+      }
+
       startBtn.disabled = true;
       startBtn.textContent = 'প্রশ্ন লোড হচ্ছে...';
 
       try {
-        const res = await fetch(`${API_URL}?action=getExam&examId=${encodeURIComponent(EXAM_CONFIG.examId)}&studentId=${encodeURIComponent(student.studentId || '')}`);
+        const res = await fetch(
+          `${API_URL}?action=getExam&examId=${encodeURIComponent(activeExamId)}&studentId=${encodeURIComponent(student.studentId || '')}`
+        );
         const data = await res.json();
         if (!data.ok) {
           alert(data.message || 'পরীক্ষা লোড করা যায়নি।');
@@ -192,22 +242,23 @@
           return;
         }
 
-        if (data.title) document.getElementById('exam-title').textContent = data.title;
-        if (data.deadlineISO) {
-          document.getElementById('deadline-text').textContent =
-            new Date(data.deadlineISO).toLocaleString('bn-BD');
-        }
-        if (data.durationSec) remainingSec = data.durationSec;
+        syncExamHeader({
+          examId: activeExamId,
+          title: data.title || currentExam.title,
+          deadlineISO: data.deadlineISO || currentExam.deadlineISO,
+          durationSec: data.durationSec || currentExam.durationSec
+        });
 
-        EXAM_CONFIG.questions = Array.isArray(data.questions) ? data.questions : [];
-        if (!EXAM_CONFIG.questions.length) {
+        const questions = Array.isArray(data.questions) ? data.questions : [];
+        if (!questions.length) {
           alert('এই পরীক্ষায় কোনো প্রশ্ন পাওয়া যায়নি।');
           startBtn.disabled = false;
           startBtn.textContent = 'পরীক্ষা শুরু করুন';
           return;
         }
 
-        renderQuestions(EXAM_CONFIG.questions);
+        renderQuestions(questions);
+        remainingSec = currentExam.durationSec;
         started = true;
         startCard.classList.add('hidden');
         examForm.classList.remove('hidden');
@@ -235,6 +286,10 @@
       clearInterval(timerInterval);
       warnModal.classList.add('hidden');
 
+      const activeExamId = currentExam.examId || examSelectEl.value;
+      const lockKey = `ss_exam_done_${activeExamId}_${student.studentId || 'GUEST'}`;
+      localStorage.setItem(lockKey, '1');
+
       const submitBtn = document.getElementById('submit-btn');
       if (submitBtn) {
         submitBtn.disabled = true;
@@ -243,7 +298,7 @@
 
       const payload = {
         action: 'submitExam',
-        examId: EXAM_CONFIG.examId,
+        examId: activeExamId,
         studentId: student.studentId || 'GUEST',
         studentName: student.name || 'Student',
         courseId: student.courseId || '-',
@@ -253,7 +308,7 @@
         answers
       };
 
-      let scoreText = 'সাবমিট সম্পন্ন হয়েছে।';
+      let resultHtml = '<p>সাবমিট সম্পন্ন হয়েছে।</p>';
       try {
         const res = await fetch(API_URL, {
           method: 'POST',
@@ -262,17 +317,31 @@
         });
         const data = await res.json();
         if (data.ok && typeof data.score === 'number') {
-          scoreText = `আপনার স্কোর: ${data.score}/${data.total} | ট্যাব চেঞ্জ: ${tabSwitches} | সাবমিট ধরন: ${reason}`;
+          const rankPart = typeof data.rank === 'number'
+            ? ` | আপনার র‍্যাঙ্ক: #${data.rank} (মোট পরীক্ষার্থী: ${data.participants || 1})`
+            : '';
+          const boardHtml = Array.isArray(data.leaderboard) && data.leaderboard.length
+            ? `<div class="mt-3 text-left text-xs sm:text-sm space-y-1 bg-[#08100c] p-3 rounded-xl border border-emerald-900/40">
+                 <p class="font-bold text-emerald-300 mb-1">লাইভ লিডারবোর্ড (Top 10)</p>
+                 ${data.leaderboard.map(row => `
+                   <div class="flex justify-between">
+                     <span>#${row.rank} ${row.name || row.studentId}</span>
+                     <span class="text-emerald-400 font-semibold">${row.score}</span>
+                   </div>
+                 `).join('')}
+               </div>`
+            : '';
+          resultHtml = `<p>স্কোর: <strong>${data.score}/${data.total}</strong>${rankPart} | ট্যাব চেঞ্জ: ${tabSwitches} | সাবমিট ধরন: ${reason}</p>${boardHtml}`;
         } else {
-          scoreText = data.message || 'উত্তর জমা দেওয়া যায়নি।';
+          resultHtml = `<p>${data.message || 'উত্তর জমা দেওয়া যায়নি।'}</p>`;
         }
       } catch (e) {
-        scoreText = `সার্ভারে পাঠাতে সমস্যা হয়েছে। ট্যাব চেঞ্জ: ${tabSwitches}`;
+        resultHtml = `<p>সার্ভারে পাঠাতে সমস্যা হয়েছে। ট্যাব চেঞ্জ: ${tabSwitches}</p>`;
       }
 
       examForm.classList.add('hidden');
       resultCard.classList.remove('hidden');
-      document.getElementById('result-summary').textContent = scoreText;
+      document.getElementById('result-summary').innerHTML = resultHtml;
 
       if (document.fullscreenElement && document.exitFullscreen) {
         document.exitFullscreen().catch(() => {});
