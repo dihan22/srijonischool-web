@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exam Hall — সৃজনীস্কুল</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Hind Siliguri', sans-serif; user-select: none; }
+  </style>
+</head>
+<body class="min-h-screen bg-[#060c09] text-slate-100 p-2.5 sm:p-6">
+  <div class="max-w-4xl mx-auto space-y-4">
+    <!-- Header -->
+    <div class="flex flex-wrap items-center justify-between gap-3 bg-[#0d1912] border border-emerald-900/50 rounded-2xl p-4">
+      <div>
+        <h1 id="exam-title" class="text-lg sm:text-2xl font-bold text-white">অনগোয়িং পরীক্ষা</h1>
+        <p id="student-info" class="text-xs sm:text-sm text-emerald-400 mt-0.5"></p>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <div class="px-3 py-1.5 rounded-xl bg-[#08100c] border border-emerald-800/60 text-xs sm:text-sm">
+          বাকি সময়: <span id="timer" class="font-bold text-amber-300">--:--</span>
+        </div>
+        <div class="px-3 py-1.5 rounded-xl bg-[#08100c] border border-red-900/50 text-xs sm:text-sm">
+          ট্যাব চেঞ্জ: <span id="tab-count" class="font-bold text-red-400">0</span>
+        </div>
+        <a href="dashboard.html" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs sm:text-sm font-semibold">
+          ড্যাশবোর্ড
+        </a>
+      </div>
+    </div>
+
+    <!-- Deadline & Rules Banner -->
+    <div id="status-banner" class="bg-[#0d1912] border border-emerald-900/50 rounded-2xl p-3.5 text-xs sm:text-sm text-slate-200 flex flex-wrap items-center justify-between gap-2">
+      <span>ডেডলাইন: <strong id="deadline-text" class="text-emerald-300">-</strong></span>
+      <span class="text-amber-300">নোট: ক্যামেরা নেওয়া হবে না, তবে ট্যাব বদলালে বা বের হলে রেকর্ড হবে। ৩ বারের বেশি হলে অটো-সাবমিট হবে।</span>
+    </div>
+
+    <!-- Start Card -->
+    <div id="start-card" class="bg-[#0d1912] border border-emerald-900/50 rounded-2xl p-5 space-y-4">
+      <h2 class="text-base sm:text-lg font-bold text-white">পরীক্ষার নির্দেশনা</h2>
+      <ul class="list-disc list-inside text-xs sm:text-sm text-slate-300 space-y-1.5">
+        <li>নির্ধারিত ডেডলাইনের মধ্যে একবারই পরীক্ষা দিতে পারবেন।</li>
+        <li>পরীক্ষা চলাকালীন অন্য ট্যাব, অ্যাপ বা উইন্ডোতে গেলে সতর্কবার্তা ও কাউন্ট যুক্ত হবে।</li>
+        <li>সম্ভব হলে ফুলস্ক্রিনে পরীক্ষা দিন।</li>
+      </ul>
+      <button id="start-btn" type="button" class="px-5 py-2.5 rounded-xl bg-[#109e47] hover:bg-emerald-600 text-white font-semibold text-sm">
+        পরীক্ষা শুরু করুন
+      </button>
+    </div>
+
+    <!-- Exam Questions -->
+    <form id="exam-form" class="hidden bg-[#0d1912] border border-emerald-900/50 rounded-2xl p-4 sm:p-6 space-y-5">
+      <div id="questions-container" class="space-y-5"></div>
+      <div class="flex items-center justify-between gap-3 pt-2 border-t border-emerald-900/40">
+        <span id="submit-note" class="text-xs text-slate-400">সব উত্তর চেক করে সাবমিট করুন।</span>
+        <button id="submit-btn" type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm">
+          পরীক্ষা সাবমিট করুন
+        </button>
+      </div>
+    </form>
+
+    <!-- Result Card -->
+    <div id="result-card" class="hidden bg-[#0d1912] border border-emerald-700/60 rounded-2xl p-5 space-y-2">
+      <h2 class="text-lg font-bold text-emerald-300">পরীক্ষা সম্পন্ন হয়েছে</h2>
+      <p id="result-summary" class="text-sm text-slate-200"></p>
+      <a href="dashboard.html" class="inline-block mt-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-semibold">
+        ড্যাশবোর্ডে ফিরুন
+      </a>
+    </div>
+  </div>
+
+  <!-- Warning Modal -->
+  <div id="warn-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+    <div class="max-w-sm w-full bg-[#0d1912] border border-red-700/70 rounded-2xl p-5 space-y-3 text-center">
+      <h3 class="text-base font-bold text-red-400">সতর্কতা: ট্যাব/উইন্ডো পরিবর্তন ধরা পড়েছে</h3>
+      <p id="warn-text" class="text-xs sm:text-sm text-slate-200"></p>
+      <button id="warn-ok-btn" type="button" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-semibold">
+        বুঝেছি, পরীক্ষায় ফিরুন
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // আপনার deployed Apps Script Web App URL এখানে বসান (খালি রাখলে নিচের ডেমো প্রশ্ন দিয়ে চলবে)
+    const API_URL = '';
+
+    const rawSession = sessionStorage.getItem('ss_session');
+    if (!rawSession) window.location.replace('login.html');
+    const student = JSON.parse(rawSession || '{}');
+
+    document.getElementById('student-info').textContent =
+      `Student: ${student.name || 'Student'} (${student.studentId || '-'}) | Course: ${student.courseId || '-'}`;
+
+    // অনগোয়িং পরীক্ষার ডেডলাইন (উদাহরণ: আজ রাত ১১:৫৯ বা ১ সপ্তাহ)
+    const EXAM_CONFIG = {
+      examId: 'DEMO-MCQ-01',
+      title: 'ডেমো অনগোয়িং MCQ পরীক্ষা',
+      deadlineISO: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(), // ১ সপ্তাহের ডেমো
+      durationSec: 15 * 60, // ১৫ মিনিট
+      maxTabSwitches: 3,
+      questions: [
+        {
+          id: 'Q1',
+          question: 'ডেমো প্রশ্ন: নিচের কোনটি নিউটনের গতির প্রথম সূত্রের সাথে সম্পর্কিত?',
+          options: ['জড়তা', 'ত্বরণ', 'ভরবেগ', 'কাজ'],
+          correctIndex: 0 // লাইভ প্রোডাকশনে correctIndex ফ্রন্টএন্ডে না রেখে Apps Script-এ রাখুন
+        }
+      ]
+    };
+
+    document.getElementById('exam-title').textContent = EXAM_CONFIG.title;
+    document.getElementById('deadline-text').textContent =
+      new Date(EXAM_CONFIG.deadlineISO).toLocaleString('bn-BD');
+
+    let tabSwitches = 0;
+    let blurCount = 0;
+    let started = false;
+    let submitted = false;
+    let remainingSec = EXAM_CONFIG.durationSec;
+    let timerInterval = null;
+    const answers = {};
+
+    const startCard = document.getElementById('start-card');
+    const examForm = document.getElementById('exam-form');
+    const resultCard = document.getElementById('result-card');
+    const questionsContainer = document.getElementById('questions-container');
+    const tabCountEl = document.getElementById('tab-count');
+    const timerEl = document.getElementById('timer');
+    const warnModal = document.getElementById('warn-modal');
+    const warnText = document.getElementById('warn-text');
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function renderQuestions(questions) {
+      questionsContainer.innerHTML = questions.map((q, i) => `
+        <div class="p-4 rounded-xl bg-[#08100c] border border-emerald-900/40 space-y-2.5">
+          <p class="font-semibold text-sm sm:text-base text-white">${i + 1}. ${q.question}</p>
+          <div class="space-y-2">
+            ${q.options.map((opt, idx) => `
+              <label class="flex items-center gap-2.5 p-2.5 rounded-lg bg-[#0d1912] border border-emerald-900/30 cursor-pointer text-xs sm:text-sm">
+                <input type="radio" name="${q.id}" value="${idx}" class="accent-emerald-500"
+                  onchange="answers['${q.id}'] = ${idx}">
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function recordViolation(reason) {
+      if (!started || submitted) return;
+      if (reason === 'visibility') tabSwitches += 1;
+      if (reason === 'blur') blurCount += 1;
+
+      tabCountEl.textContent = String(tabSwitches);
+
+      if (tabSwitches > EXAM_CONFIG.maxTabSwitches) {
+        submitExam('auto_tab_limit');
+        return;
+      }
+
+      warnText.textContent =
+        `আপনি ${tabSwitches} বার ট্যাব/স্ক্রিন ছেড়েছেন (মোট ফোকাস লস: ${blurCount})। সর্বোচ্চ ${EXAM_CONFIG.maxTabSwitches} বারের পর পরীক্ষা অটো-সাবমিট হবে।`;
+      warnModal.classList.remove('hidden');
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) recordViolation('visibility');
+    });
+
+    window.addEventListener('blur', () => {
+      if (started && !submitted) recordViolation('blur');
+    });
+
+    document.getElementById('warn-ok-btn').addEventListener('click', () => {
+      warnModal.classList.add('hidden');
+      if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      }
+    });
+
+    document.getElementById('start-btn').addEventListener('click', async () => {
+      const now = new Date();
+      if (now > new Date(EXAM_CONFIG.deadlineISO)) {
+        alert('এই পরীক্ষার ডেডলাইন শেষ হয়ে গেছে।');
+        return;
+      }
+
+      const lockKey = `ss_exam_done_${EXAM_CONFIG.examId}_${student.studentId || 'GUEST'}`;
+      if (localStorage.getItem(lockKey)) {
+        alert('আপনি ইতিমধ্যে এই পরীক্ষাটি সাবমিট করেছেন।');
+        return;
+      }
+
+      let activeQuestions = EXAM_CONFIG.questions;
+      if (API_URL) {
+        try {
+          const res = await fetch(`${API_URL}?action=getExam&examId=${encodeURIComponent(EXAM_CONFIG.examId)}&studentId=${encodeURIComponent(student.studentId || '')}`);
+          const data = await res.json();
+          if (!data.ok) {
+            alert(data.message || 'পরীক্ষা লোড করা যায়নি।');
+            return;
+          }
+          if (Array.isArray(data.questions) && data.questions.length) {
+            activeQuestions = data.questions;
+          }
+        } catch (err) {
+          alert('সার্ভারের সাথে সংযোগ করা যায়নি।');
+          return;
+        }
+      }
+
+      EXAM_CONFIG.questions = activeQuestions;
+      renderQuestions(activeQuestions);
+
+      started = true;
+      startCard.classList.add('hidden');
+      examForm.classList.remove('hidden');
+
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      }
+
+      timerEl.textContent = formatTime(remainingSec);
+      timerInterval = setInterval(() => {
+        remainingSec -= 1;
+        timerEl.textContent = formatTime(Math.max(0, remainingSec));
+        if (remainingSec <= 0) submitExam('time_up');
+      }, 1000);
+    });
+
+    async function submitExam(reason = 'manual') {
+      if (submitted) return;
+      submitted = true;
+      clearInterval(timerInterval);
+      warnModal.classList.add('hidden');
+
+      const lockKey = `ss_exam_done_${EXAM_CONFIG.examId}_${student.studentId || 'GUEST'}`;
+      localStorage.setItem(lockKey, '1');
+
+      const payload = {
+        action: 'submitExam',
+        examId: EXAM_CONFIG.examId,
+        studentId: student.studentId || 'GUEST',
+        studentName: student.name || 'Student',
+        courseId: student.courseId || '-',
+        reason,
+        tabSwitches,
+        blurCount,
+        answers
+      };
+
+      let scoreText = 'সাবমিট সম্পন্ন হয়েছে।';
+      if (API_URL) {
+        try {
+          const res = await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (data.ok && typeof data.score === 'number') {
+            scoreText = `আপনার স্কোর: ${data.score}/${data.total} | ট্যাব চেঞ্জ: ${tabSwitches} | সাবমিট ধরন: ${reason}`;
+          }
+        } catch (e) {
+          scoreText = `উত্তর লোকালি লক হয়েছে, কিন্তু সার্ভার সিঙ্ক হয়নি। ট্যাব চেঞ্জ: ${tabSwitches}`;
+        }
+      } else {
+        let localScore = 0;
+        EXAM_CONFIG.questions.forEach(q => {
+          if (typeof q.correctIndex === 'number' && answers[q.id] === q.correctIndex) localScore += 1;
+        });
+        scoreText = `ডেমো স্কোর: ${localScore}/${EXAM_CONFIG.questions.length} | ট্যাব চেঞ্জ: ${tabSwitches} | ফোকাস লস: ${blurCount}`;
+      }
+
+      examForm.classList.add('hidden');
+      resultCard.classList.remove('hidden');
+      document.getElementById('result-summary').textContent = scoreText;
+
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    examForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      submitExam('manual');
+    });
+  </script>
+</body>
+</html>
