@@ -83,8 +83,7 @@
   </div>
 
   <script>
-    // আপনার deployed Apps Script Web App URL এখানে বসান (খালি রাখলে নিচের ডেমো প্রশ্ন দিয়ে চলবে)
-    const API_URL = '';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxWmskRDNco4Pr0iyfuJWm1CuLqvdLfAF8hVYqyl0u1bR4WS-gA0_a6219hCwrSZ09H/exec';
 
     const rawSession = sessionStorage.getItem('ss_session');
     if (!rawSession) window.location.replace('login.html');
@@ -93,21 +92,13 @@
     document.getElementById('student-info').textContent =
       `Student: ${student.name || 'Student'} (${student.studentId || '-'}) | Course: ${student.courseId || '-'}`;
 
-    // অনগোয়িং পরীক্ষার ডেডলাইন (উদাহরণ: আজ রাত ১১:৫৯ বা ১ সপ্তাহ)
     const EXAM_CONFIG = {
       examId: 'DEMO-MCQ-01',
       title: 'ডেমো অনগোয়িং MCQ পরীক্ষা',
-      deadlineISO: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(), // ১ সপ্তাহের ডেমো
-      durationSec: 15 * 60, // ১৫ মিনিট
+      deadlineISO: '2026-12-30T23:59:59+06:00',
+      durationSec: 15 * 60,
       maxTabSwitches: 3,
-      questions: [
-        {
-          id: 'Q1',
-          question: 'ডেমো প্রশ্ন: নিচের কোনটি নিউটনের গতির প্রথম সূত্রের সাথে সম্পর্কিত?',
-          options: ['জড়তা', 'ত্বরণ', 'ভরবেগ', 'কাজ'],
-          correctIndex: 0 // লাইভ প্রোডাকশনে correctIndex ফ্রন্টএন্ডে না রেখে Apps Script-এ রাখুন
-        }
-      ]
+      questions: []
     };
 
     document.getElementById('exam-title').textContent = EXAM_CONFIG.title;
@@ -187,53 +178,55 @@
     });
 
     document.getElementById('start-btn').addEventListener('click', async () => {
-      const now = new Date();
-      if (now > new Date(EXAM_CONFIG.deadlineISO)) {
-        alert('এই পরীক্ষার ডেডলাইন শেষ হয়ে গেছে।');
-        return;
-      }
+      const startBtn = document.getElementById('start-btn');
+      startBtn.disabled = true;
+      startBtn.textContent = 'প্রশ্ন লোড হচ্ছে...';
 
-      const lockKey = `ss_exam_done_${EXAM_CONFIG.examId}_${student.studentId || 'GUEST'}`;
-      if (localStorage.getItem(lockKey)) {
-        alert('আপনি ইতিমধ্যে এই পরীক্ষাটি সাবমিট করেছেন।');
-        return;
-      }
-
-      let activeQuestions = EXAM_CONFIG.questions;
-      if (API_URL) {
-        try {
-          const res = await fetch(`${API_URL}?action=getExam&examId=${encodeURIComponent(EXAM_CONFIG.examId)}&studentId=${encodeURIComponent(student.studentId || '')}`);
-          const data = await res.json();
-          if (!data.ok) {
-            alert(data.message || 'পরীক্ষা লোড করা যায়নি।');
-            return;
-          }
-          if (Array.isArray(data.questions) && data.questions.length) {
-            activeQuestions = data.questions;
-          }
-        } catch (err) {
-          alert('সার্ভারের সাথে সংযোগ করা যায়নি।');
+      try {
+        const res = await fetch(`${API_URL}?action=getExam&examId=${encodeURIComponent(EXAM_CONFIG.examId)}&studentId=${encodeURIComponent(student.studentId || '')}`);
+        const data = await res.json();
+        if (!data.ok) {
+          alert(data.message || 'পরীক্ষা লোড করা যায়নি।');
+          startBtn.disabled = false;
+          startBtn.textContent = 'পরীক্ষা শুরু করুন';
           return;
         }
+
+        if (data.title) document.getElementById('exam-title').textContent = data.title;
+        if (data.deadlineISO) {
+          document.getElementById('deadline-text').textContent =
+            new Date(data.deadlineISO).toLocaleString('bn-BD');
+        }
+        if (data.durationSec) remainingSec = data.durationSec;
+
+        EXAM_CONFIG.questions = Array.isArray(data.questions) ? data.questions : [];
+        if (!EXAM_CONFIG.questions.length) {
+          alert('এই পরীক্ষায় কোনো প্রশ্ন পাওয়া যায়নি।');
+          startBtn.disabled = false;
+          startBtn.textContent = 'পরীক্ষা শুরু করুন';
+          return;
+        }
+
+        renderQuestions(EXAM_CONFIG.questions);
+        started = true;
+        startCard.classList.add('hidden');
+        examForm.classList.remove('hidden');
+
+        if (document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        }
+
+        timerEl.textContent = formatTime(remainingSec);
+        timerInterval = setInterval(() => {
+          remainingSec -= 1;
+          timerEl.textContent = formatTime(Math.max(0, remainingSec));
+          if (remainingSec <= 0) submitExam('time_up');
+        }, 1000);
+      } catch (err) {
+        alert('সার্ভারের সাথে সংযোগ করা যায়নি। আবার চেষ্টা করুন।');
+        startBtn.disabled = false;
+        startBtn.textContent = 'পরীক্ষা শুরু করুন';
       }
-
-      EXAM_CONFIG.questions = activeQuestions;
-      renderQuestions(activeQuestions);
-
-      started = true;
-      startCard.classList.add('hidden');
-      examForm.classList.remove('hidden');
-
-      if (document.documentElement.requestFullscreen) {
-        document.documentElement.requestFullscreen().catch(() => {});
-      }
-
-      timerEl.textContent = formatTime(remainingSec);
-      timerInterval = setInterval(() => {
-        remainingSec -= 1;
-        timerEl.textContent = formatTime(Math.max(0, remainingSec));
-        if (remainingSec <= 0) submitExam('time_up');
-      }, 1000);
     });
 
     async function submitExam(reason = 'manual') {
@@ -242,8 +235,11 @@
       clearInterval(timerInterval);
       warnModal.classList.add('hidden');
 
-      const lockKey = `ss_exam_done_${EXAM_CONFIG.examId}_${student.studentId || 'GUEST'}`;
-      localStorage.setItem(lockKey, '1');
+      const submitBtn = document.getElementById('submit-btn');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'সাবমিট হচ্ছে...';
+      }
 
       const payload = {
         action: 'submitExam',
@@ -258,26 +254,20 @@
       };
 
       let scoreText = 'সাবমিট সম্পন্ন হয়েছে।';
-      if (API_URL) {
-        try {
-          const res = await fetch(API_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(payload)
-          });
-          const data = await res.json();
-          if (data.ok && typeof data.score === 'number') {
-            scoreText = `আপনার স্কোর: ${data.score}/${data.total} | ট্যাব চেঞ্জ: ${tabSwitches} | সাবমিট ধরন: ${reason}`;
-          }
-        } catch (e) {
-          scoreText = `উত্তর লোকালি লক হয়েছে, কিন্তু সার্ভার সিঙ্ক হয়নি। ট্যাব চেঞ্জ: ${tabSwitches}`;
-        }
-      } else {
-        let localScore = 0;
-        EXAM_CONFIG.questions.forEach(q => {
-          if (typeof q.correctIndex === 'number' && answers[q.id] === q.correctIndex) localScore += 1;
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
         });
-        scoreText = `ডেমো স্কোর: ${localScore}/${EXAM_CONFIG.questions.length} | ট্যাব চেঞ্জ: ${tabSwitches} | ফোকাস লস: ${blurCount}`;
+        const data = await res.json();
+        if (data.ok && typeof data.score === 'number') {
+          scoreText = `আপনার স্কোর: ${data.score}/${data.total} | ট্যাব চেঞ্জ: ${tabSwitches} | সাবমিট ধরন: ${reason}`;
+        } else {
+          scoreText = data.message || 'উত্তর জমা দেওয়া যায়নি।';
+        }
+      } catch (e) {
+        scoreText = `সার্ভারে পাঠাতে সমস্যা হয়েছে। ট্যাব চেঞ্জ: ${tabSwitches}`;
       }
 
       examForm.classList.add('hidden');
