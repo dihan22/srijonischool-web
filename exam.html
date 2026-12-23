@@ -46,6 +46,7 @@
         <select id="exam-select" class="w-full sm:w-auto min-w-[280px] px-3.5 py-2.5 rounded-xl bg-[#08100c] border border-emerald-700/60 text-white text-xs sm:text-sm">
           <option value="BD-LIT-03">BD-LIT-03 — বাংলা সাহিত্য-০৩ ডেমো পরীক্ষা</option>
           <option value="DEMO-MCQ-01">DEMO-MCQ-01 — ডেমো অনগোয়িং MCQ পরীক্ষা</option>
+          <option value="BD-LANG-02">BD-LANG-02 — বাংলা ভাষা-০২ লাইভ পরীক্ষা (৩০ MCQ)</option>
         </select>
       </div>
 
@@ -72,7 +73,7 @@
     </form>
 
     <!-- Result Card -->
-    <div id="result-card" class="hidden bg-[#0d1912] border border-emerald-700/60 rounded-2xl p-5 space-y-2">
+    <div id="result-card" class="hidden bg-[#0d1912] border border-emerald-700/60 rounded-2xl p-5 space-y-3">
       <h2 class="text-lg font-bold text-emerald-300">পরীক্ষা সম্পন্ন হয়েছে</h2>
       <div id="result-summary" class="text-sm text-slate-200"></div>
       <a href="dashboard.html" class="inline-block mt-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-semibold">
@@ -115,6 +116,13 @@
         title: 'ডেমো অনগোয়িং MCQ পরীক্ষা',
         deadlineISO: '2026-12-30T23:59:59+06:00',
         durationSec: 15 * 60,
+        maxTabSwitches: 3
+      },
+      'BD-LANG-02': {
+        examId: 'BD-LANG-02',
+        title: 'বাংলা ভাষা-০২ লাইভ পরীক্ষা (ধ্বনি পরিবর্তন, সন্ধি, সমার্থক ও বিপরীত শব্দ)',
+        deadlineISO: '2026-12-30T23:59:59+06:00',
+        durationSec: 30 * 60,
         maxTabSwitches: 3
       }
     };
@@ -168,16 +176,24 @@
       return `${m}:${s}`;
     }
 
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
     function renderQuestions(questions) {
       questionsContainer.innerHTML = questions.map((q, i) => `
         <div class="p-4 rounded-xl bg-[#08100c] border border-emerald-900/40 space-y-2.5">
-          <p class="font-semibold text-sm sm:text-base text-white">${i + 1}. ${q.question}</p>
+          <p class="font-semibold text-sm sm:text-base text-white">${i + 1}. ${escapeHtml(q.question)}</p>
           <div class="space-y-2">
             ${q.options.map((opt, idx) => `
               <label class="flex items-center gap-2.5 p-2.5 rounded-lg bg-[#0d1912] border border-emerald-900/30 cursor-pointer text-xs sm:text-sm">
-                <input type="radio" name="${q.id}" value="${idx}" class="accent-emerald-500"
-                  onchange="answers['${q.id}'] = ${idx}">
-                <span>${opt}</span>
+                <input type="radio" name="${escapeHtml(q.id)}" value="${idx}" class="accent-emerald-500"
+                  onchange="answers['${escapeHtml(q.id)}'] = ${idx}">
+                <span>${escapeHtml(opt)}</span>
               </label>
             `).join('')}
           </div>
@@ -280,6 +296,50 @@
       }
     });
 
+    function buildReviewHtml(review) {
+      if (!Array.isArray(review) || !review.length) return '';
+
+      return `
+        <div class="mt-4 space-y-3 text-left">
+          <p class="font-bold text-emerald-300 text-sm">প্রশ্নভিত্তিক উত্তরপত্র ও ব্যাখ্যা (Review)</p>
+          ${review.map((item, idx) => {
+            const opts = Array.isArray(item.options) ? item.options : [];
+            const userIdx = (item.userAnswer !== null && item.userAnswer !== undefined) ? Number(item.userAnswer) : null;
+            const correctIdx = Number(item.correctIndex);
+            const userText = (userIdx !== null && opts[userIdx] !== undefined) ? opts[userIdx] : 'উত্তর দেননি';
+            const correctText = opts[correctIdx] !== undefined ? opts[correctIdx] : '-';
+            const isCorrect = Boolean(item.isCorrect);
+
+            const badge = isCorrect
+              ? '<span class="px-2 py-0.5 rounded bg-emerald-900/70 text-emerald-300 text-xs font-semibold shrink-0">সঠিক</span>'
+              : '<span class="px-2 py-0.5 rounded bg-red-900/70 text-red-300 text-xs font-semibold shrink-0">ভুল</span>';
+
+            return `
+              <div class="p-3.5 rounded-xl bg-[#08100c] border ${isCorrect ? 'border-emerald-800/50' : 'border-red-800/50'} space-y-1.5 text-xs sm:text-sm">
+                <div class="flex items-start justify-between gap-2">
+                  <p class="font-semibold text-white">${idx + 1}. ${escapeHtml(item.question)}</p>
+                  ${badge}
+                </div>
+                <p class="text-slate-300">
+                  আপনার উত্তর: <span class="${isCorrect ? 'text-emerald-400' : 'text-red-400'} font-semibold">${escapeHtml(userText)}</span>
+                </p>
+                ${!isCorrect ? `
+                  <p class="text-emerald-300">
+                    সঠিক উত্তর: <span class="font-semibold">${escapeHtml(correctText)}</span>
+                  </p>
+                ` : ''}
+                ${item.explanation ? `
+                  <p class="text-slate-400 pt-1.5 border-t border-emerald-900/30">
+                    <strong class="text-slate-200">ব্যাখ্যা:</strong> ${escapeHtml(item.explanation)}
+                  </p>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
     async function submitExam(reason = 'manual') {
       if (submitted) return;
       submitted = true;
@@ -325,15 +385,20 @@
                  <p class="font-bold text-emerald-300 mb-1">লাইভ লিডারবোর্ড (Top 10)</p>
                  ${data.leaderboard.map(row => `
                    <div class="flex justify-between">
-                     <span>#${row.rank} ${row.name || row.studentId}</span>
-                     <span class="text-emerald-400 font-semibold">${row.score}</span>
+                     <span>#${row.rank} ${escapeHtml(row.name || row.studentId)}</span>
+                     <span class="text-emerald-400 font-semibold">${escapeHtml(row.score)}</span>
                    </div>
                  `).join('')}
                </div>`
             : '';
-          resultHtml = `<p>স্কোর: <strong>${data.score}/${data.total}</strong>${rankPart} | ট্যাব চেঞ্জ: ${tabSwitches} | সাবমিট ধরন: ${reason}</p>${boardHtml}`;
+          const reviewHtml = buildReviewHtml(data.review);
+          resultHtml = `
+            <p>স্কোর: <strong>${data.score}/${data.total}</strong>${rankPart} | ট্যাব চেঞ্জ: ${tabSwitches} | সাবমিট ধরন: ${escapeHtml(reason)}</p>
+            ${boardHtml}
+            ${reviewHtml}
+          `;
         } else {
-          resultHtml = `<p>${data.message || 'উত্তর জমা দেওয়া যায়নি।'}</p>`;
+          resultHtml = `<p>${escapeHtml(data.message || 'উত্তর জমা দেওয়া যায়নি।')}</p>`;
         }
       } catch (e) {
         resultHtml = `<p>সার্ভারে পাঠাতে সমস্যা হয়েছে। ট্যাব চেঞ্জ: ${tabSwitches}</p>`;
