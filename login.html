@@ -12,7 +12,7 @@
   <div class="w-full max-w-md bg-[#0d1912] border border-emerald-900/50 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-5">
     <div class="text-center space-y-1">
       <h1 class="text-2xl font-bold text-white">সৃজনীস্কুল স্টুডেন্ট লগইন</h1>
-      <p class="text-sm text-slate-400">আপনার প্রদত্ত Student ID ও পাসওয়ার্ড দিয়ে প্রবেশ করুন।</p>
+      <p class="text-sm text-slate-400">আপনার প্রদত্ত Student ID ও পাসওয়ার্ড দিয়ে প্রবেশ করুন।</p>
     </div>
 
     <form id="login-form" class="space-y-4">
@@ -23,7 +23,7 @@
       </div>
       <div>
         <label class="block text-xs text-slate-300 mb-1.5">Password</label>
-        <input id="password" type="password" required placeholder="আপনার পাসওয়ার্ড"
+        <input id="password" type="password" required placeholder="আপনার পাসওয়ার্ড"
                class="w-full px-4 py-2.5 rounded-xl bg-[#08100c] border border-slate-700 text-sm text-white outline-none focus:border-[#109e47]" />
       </div>
       <button id="login-btn" type="submit"
@@ -45,6 +45,9 @@
       e.preventDefault();
       const err = document.getElementById('err');
       const btn = document.getElementById('login-btn');
+      const studentId = document.getElementById('student-id').value.trim().toUpperCase();
+      const password = document.getElementById('password').value;
+
       err.classList.add('hidden');
       btn.disabled = true;
       btn.textContent = 'যাচাই করা হচ্ছে...';
@@ -54,20 +57,34 @@
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
-            student_id: document.getElementById('student-id').value.trim(),
-            password: document.getElementById('password').value
+            action: 'login',
+            student_id: studentId,
+            studentId: studentId,
+            password
           })
         });
+
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+
         const data = await res.json();
         if (!data.ok) {
-          err.textContent = data.message || 'লগইন ব্যর্থ হয়েছে।';
+          err.textContent = data.message || 'লগইন ব্যর্থ হয়েছে।';
           err.classList.remove('hidden');
           return;
         }
-        sessionStorage.setItem('ss_session', JSON.stringify(data.user));
+
+        const sessionUser = data.user || {
+          studentId: data.studentId || studentId,
+          name: data.name || 'Student',
+          courseId: data.courseId || '-'
+        };
+
+        sessionStorage.setItem('ss_session', JSON.stringify(sessionUser));
         window.location.href = 'dashboard.html';
       } catch {
-        err.textContent = 'সার্ভারে সংযোগ করা যায়নি।';
+        err.textContent = 'সার্ভারে সংযোগ করা যায়নি।';
         err.classList.remove('hidden');
       } finally {
         btn.disabled = false;
